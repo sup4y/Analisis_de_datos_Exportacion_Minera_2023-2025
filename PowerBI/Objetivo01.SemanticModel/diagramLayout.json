@@ -1,0 +1,100 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 852.43783216402028,
+            "y": 174.96132287491702
+          },
+          "nodeIndex": "Medidas",
+          "nodeLineageTag": "b8e8cc93-6642-4042-a8de-ba8c33153835",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 618.43783216402028,
+            "y": 232.76171925041615
+          },
+          "nodeIndex": "DetalleExportacion",
+          "nodeLineageTag": "f9195db3-d8b8-4409-8aca-68007e8506d4",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 334.22085422983571,
+            "y": 164.7831403367129
+          },
+          "nodeIndex": "Embarque",
+          "nodeLineageTag": "e1b64d5a-d9d9-4f10-acf2-774a65faaf5f",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 334.16495252825439,
+            "y": 443.92264574983403
+          },
+          "nodeIndex": "Pais",
+          "nodeLineageTag": "7f48e4b9-2568-4a83-9f4e-021a0ee23960",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 334.26540478796278,
+            "y": -50
+          },
+          "nodeIndex": "Puerto",
+          "nodeLineageTag": "1843e56f-3b92-4fe7-87f8-44957834b352",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 83.738315598354
+          },
+          "nodeIndex": "Tiempo",
+          "nodeLineageTag": "4d93957f-d5ad-48b2-88ad-c6ebeb4fda9c",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "Todas las tablas",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Todas las tablas",
+  "defaultDiagram": "Todas las tablas"
+}

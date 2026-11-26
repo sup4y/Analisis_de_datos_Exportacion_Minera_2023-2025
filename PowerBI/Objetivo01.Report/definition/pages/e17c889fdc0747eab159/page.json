@@ -1,0 +1,8 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/1.0.0/schema.json",
+  "name": "e17c889fdc0747eab159",
+  "displayName": "P02 Participación FOB",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280
+}

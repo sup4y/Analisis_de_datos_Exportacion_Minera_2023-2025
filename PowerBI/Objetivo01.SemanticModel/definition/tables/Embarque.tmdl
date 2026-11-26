@@ -1,0 +1,55 @@
+table Embarque
+	lineageTag: e1b64d5a-d9d9-4f10-acf2-774a65faaf5f
+
+	column IdEmbarque
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: ef18f9d8-5e5e-4ecd-92e9-50e99e426155
+		summarizeBy: none
+		sourceColumn: IdEmbarque
+
+	column DUA
+		dataType: int64
+		formatString: 0
+		lineageTag: a3f92b3a-8bce-4573-87f1-e8da72f49d63
+		summarizeBy: none
+		sourceColumn: DUA
+
+	column IdTiempo
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 505524e5-0387-486c-bb28-ff5c24406b92
+		summarizeBy: none
+		sourceColumn: IdTiempo
+
+	column IdPais
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 367df823-3d56-4c70-81cd-3822c6c52c0e
+		summarizeBy: none
+		sourceColumn: IdPais
+
+	column IdPuerto
+		dataType: double
+		isHidden
+		formatString: 0
+		lineageTag: 00bbb2b3-9780-44cc-b267-433fadfe43da
+		summarizeBy: none
+		sourceColumn: IdPuerto
+
+	partition Embarque = m
+		mode: import
+		source =
+				let
+				    Origen = Sql.Database(Servidor, BaseDatos),
+				    Tabla = Origen{[Schema = "dbo", Item = "Embarque"]}[Data],
+				    Columnas = Table.SelectColumns(Tabla, {"IdEmbarque", "DUA", "IdTiempo", "IdPais", "IdPuerto"}),
+				    SinPuerto = Table.ReplaceValue(Columnas, null, 0, Replacer.ReplaceValue, {"IdPuerto"})
+				in
+				    SinPuerto
+
+	annotation PBI_ResultType = Table
+

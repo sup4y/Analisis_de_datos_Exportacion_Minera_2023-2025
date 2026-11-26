@@ -1,0 +1,84 @@
+table Medidas
+	lineageTag: b8e8cc93-6642-4042-a8de-ba8c33153835
+
+	measure 'FOB (US$)' =
+			CALCULATE (
+			    SUM ( DetalleExportacion[US_FOB] ),
+			    KEEPFILTERS ( Tiempo[Anio] IN { 2023, 2024, 2025 } )
+			)
+		formatString: #,0.00
+		lineageTag: a412eb63-1bcd-4a81-85bc-86183ee4b941
+
+	measure 'Participación (%)' = DIVIDE ( [FOB (US$)], CALCULATE ( [FOB (US$)], REMOVEFILTERS ( Puerto ) ) )
+		formatString: 0.00%
+		lineageTag: 4929f7d4-f755-464c-a643-ac1de5beddaf
+
+	measure 'Puertos utilizados' =
+			CALCULATE (
+			    DISTINCTCOUNT ( Embarque[IdPuerto] ),
+			    KEEPFILTERS ( Tiempo[Anio] IN { 2023, 2024, 2025 } ),
+			    KEEPFILTERS ( Embarque[IdPuerto] <> 0 )
+			)
+		formatString: 0
+		lineageTag: b65384a6-2a50-4fc9-b4de-8ed31e846c2a
+
+	measure 'Ranking puerto' =
+			VAR PuertoActual = SELECTEDVALUE ( Puerto[Puerto] )
+			RETURN
+			    IF (
+			        ISINSCOPE ( Puerto[Puerto] )
+			            && PuertoActual <> "SIN PUERTO DECLARADO"
+			            && NOT ISBLANK ( [FOB (US$)] ),
+			        RANKX (
+			            FILTER (
+			                ALL ( Puerto[Puerto] ),
+			                Puerto[Puerto] <> "SIN PUERTO DECLARADO" && NOT ISBLANK ( [FOB (US$)] )
+			            ),
+			            [FOB (US$)], , DESC, DENSE
+			        )
+			    )
+		formatString: 0
+		isHidden
+		lineageTag: 2b961d28-1104-4a4d-af41-35cc3c4da4bd
+
+	measure 'Posición Top 3' =
+			VAR Posicion = [Ranking puerto]
+			RETURN IF ( NOT ISBLANK ( Posicion ) && Posicion <= 3, Posicion )
+		formatString: 0
+		lineageTag: 21dcf312-2e05-4fc5-a20e-49802440f62a
+
+	measure 'Participación Top 3 (%)' =
+			VAR Posicion = [Ranking puerto]
+			RETURN IF ( NOT ISBLANK ( Posicion ) && Posicion <= 3, [Participación (%)] )
+		formatString: 0.00%
+		lineageTag: e9c1c84f-dd6d-45f2-a2a9-26f985e8a3e4
+
+	measure 'Concentración Top 3 (%)' =
+			VAR Puertos =
+			    FILTER (
+			        ADDCOLUMNS ( ALL ( Puerto[Puerto] ), "@FOB", [FOB (US$)] ),
+			        Puerto[Puerto] <> "SIN PUERTO DECLARADO" && NOT ISBLANK ( [@FOB] )
+			    )
+			VAR Top3 = TOPN ( 3, Puertos, [@FOB], DESC )
+			RETURN
+			    DIVIDE ( SUMX ( Top3, [@FOB] ), CALCULATE ( [FOB (US$)], REMOVEFILTERS ( Puerto ) ) )
+		formatString: 0.00%
+		lineageTag: 30d98721-af8e-4759-a61f-206da4fc6a33
+
+	column Columna
+		dataType: string
+		isHidden
+		lineageTag: d904e89d-9ea5-4636-9467-04f39ebb2b01
+		summarizeBy: none
+		sourceColumn: Columna
+
+	partition Medidas = m
+		mode: import
+		source =
+				let
+				    Origen = #table(type table [Columna = text], {})
+				in
+				    Origen
+
+	annotation PBI_ResultType = Table
+

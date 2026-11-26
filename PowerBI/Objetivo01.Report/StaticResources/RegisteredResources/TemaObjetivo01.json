@@ -1,0 +1,20 @@
+{
+  "name": "Objetivo 01 - Azul",
+  "dataColors": [
+    "#1F4E78",
+    "#2E75B6",
+    "#9DC3E6",
+    "#5B9BD5",
+    "#203864",
+    "#BDD7EE",
+    "#8FAADC",
+    "#DEEBF7",
+    "#2F5597",
+    "#A6A6A6",
+    "#7F7F7F",
+    "#D9D9D9"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#252423",
+  "tableAccent": "#1F4E78"
+}
