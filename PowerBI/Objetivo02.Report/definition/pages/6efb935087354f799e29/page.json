@@ -1,0 +1,8 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/1.0.0/schema.json",
+  "name": "6efb935087354f799e29",
+  "displayName": "P01 Peso por país",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280
+}

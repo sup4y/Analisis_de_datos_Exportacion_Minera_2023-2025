@@ -1,0 +1,61 @@
+table Tiempo
+	lineageTag: 674af26f-68ca-4335-b9d5-3e9a6a86b2a2
+
+	column IdTiempo
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 7d6b6ae7-ae94-4d3b-98f1-749049aad8e0
+		summarizeBy: none
+		sourceColumn: IdTiempo
+
+	column FechaEmbarque
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 5530a91f-3507-4e54-808c-073f7d8aacf4
+		summarizeBy: none
+		sourceColumn: FechaEmbarque
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Anio
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 96ea29eb-d62a-4e1e-a39f-69615a1625d7
+		summarizeBy: none
+		sourceColumn: Anio
+
+	column Mes
+		dataType: int64
+		formatString: 0
+		lineageTag: b73bf36f-51c8-4c1c-9cd3-507bc1bb60df
+		summarizeBy: none
+		sourceColumn: Mes
+
+	column Año
+		dataType: string
+		lineageTag: 78ad813d-a2fc-4401-8164-de8d4d3bdbff
+		summarizeBy: none
+		sourceColumn: Año
+
+	column Periodo
+		dataType: string
+		lineageTag: 7a9b38ae-bb75-476e-a216-f0032e383845
+		summarizeBy: none
+		sourceColumn: Periodo
+
+	partition Tiempo = m
+		mode: import
+		source =
+				let
+				    Origen = Sql.Database(Servidor, BaseDatos),
+				    Tabla = Origen{[Schema = "dbo", Item = "Tiempo"]}[Data],
+				    Columnas = Table.SelectColumns(Tabla, {"IdTiempo", "FechaEmbarque", "Anio", "Mes"}),
+				    ConAnio = Table.AddColumn(Columnas, "Año", each Text.From([Anio]), type text),
+				    ConPeriodo = Table.AddColumn(ConAnio, "Periodo", each Text.From([Anio]) & "-" & Text.PadStart(Text.From([Mes]), 2, "0"), type text)
+				in
+				    ConPeriodo
+
+	annotation PBI_ResultType = Table
+

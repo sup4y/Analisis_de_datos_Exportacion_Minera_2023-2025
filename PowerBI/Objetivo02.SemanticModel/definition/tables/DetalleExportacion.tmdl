@@ -1,0 +1,45 @@
+table DetalleExportacion
+	lineageTag: dd48816f-bd7f-4a7c-8c35-52c9add757d6
+
+	column IdDetalle
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 0a225dfa-ecd3-4cce-881b-b392ea41b045
+		summarizeBy: none
+		sourceColumn: IdDetalle
+
+	column IdEmbarque
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 50487b05-e545-4326-9a92-6d48d7542815
+		summarizeBy: none
+		sourceColumn: IdEmbarque
+
+	column US_FOB
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 12b947b5-8f38-406e-b70c-fddb6c037d92
+		summarizeBy: sum
+		sourceColumn: US_FOB
+
+	column PesoNetoKg
+		dataType: double
+		formatString: #,0.000
+		lineageTag: e7c413d3-5d5b-4aec-bfa8-caa3b7158ea9
+		summarizeBy: sum
+		sourceColumn: PesoNetoKg
+
+	partition DetalleExportacion = m
+		mode: import
+		source =
+				let
+				    Origen = Sql.Database(Servidor, BaseDatos),
+				    Tabla = Origen{[Schema = "dbo", Item = "DetalleExportacion"]}[Data],
+				    Columnas = Table.SelectColumns(Tabla, {"IdDetalle", "IdEmbarque", "US_FOB", "PesoNetoKg"})
+				in
+				    Columnas
+
+	annotation PBI_ResultType = Table
+

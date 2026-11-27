@@ -1,0 +1,75 @@
+table Medidas
+	lineageTag: ea69c6b0-d837-45b8-9f06-892a68e599c3
+
+	measure 'Peso neto (kg)' =
+			CALCULATE (
+			    SUM ( DetalleExportacion[PesoNetoKg] ),
+			    KEEPFILTERS ( Tiempo[Anio] IN { 2023, 2024, 2025 } )
+			)
+		formatString: #,0
+		lineageTag: 2de95720-bbf6-49ff-9206-424cf75a1f11
+
+	measure 'Participación (%)' = DIVIDE ( [Peso neto (kg)], CALCULATE ( [Peso neto (kg)], REMOVEFILTERS ( Pais ) ) )
+		formatString: 0.00%
+		lineageTag: 6967d95d-9878-4c15-9e5e-75606874b4a6
+
+	measure 'Peso 2023 (kg)' = CALCULATE ( [Peso neto (kg)], Tiempo[Anio] = 2023 )
+		formatString: #,0
+		isHidden
+		displayFolder: Por año
+		lineageTag: a03c23a2-ed3c-4d91-980a-1898d5d12044
+
+	measure 'Peso 2024 (kg)' = CALCULATE ( [Peso neto (kg)], Tiempo[Anio] = 2024 )
+		formatString: #,0
+		isHidden
+		displayFolder: Por año
+		lineageTag: 14cdaf8a-5083-430f-96c5-e6ea7676d083
+
+	measure 'Peso 2025 (kg)' = CALCULATE ( [Peso neto (kg)], Tiempo[Anio] = 2025 )
+		formatString: #,0
+		isHidden
+		displayFolder: Por año
+		lineageTag: 2109b224-c452-482e-8c5c-daf024380bdc
+
+	measure 'Var. 2023–2024 (%)' = DIVIDE ( [Peso 2024 (kg)] - [Peso 2023 (kg)], [Peso 2023 (kg)] )
+		formatString: +0.0%;-0.0%;0.0%
+		lineageTag: c2217433-93dc-439c-9c03-f494cab0ab7f
+
+	measure 'Var. 2024–2025 (%)' = DIVIDE ( [Peso 2025 (kg)] - [Peso 2024 (kg)], [Peso 2024 (kg)] )
+		formatString: +0.0%;-0.0%;0.0%
+		lineageTag: a528c88c-8a1c-4dd9-a148-f5acc36a75e0
+
+	measure 'Var. 2023–2025 (%)' = DIVIDE ( [Peso 2025 (kg)] - [Peso 2023 (kg)], [Peso 2023 (kg)] )
+		formatString: +0.0%;-0.0%;0.0%
+		lineageTag: 2f98fbd9-5335-425f-aed6-c4cf1291e4ed
+
+	measure 'Variación 2023–2025 (kg)' = [Peso 2025 (kg)] - [Peso 2023 (kg)]
+		formatString: +#,0;-#,0;0
+		lineageTag: 54ea4525-8a7a-4586-bc4a-c37f72ab589b
+
+	measure 'País con mayor crecimiento' =
+			VAR Crecimiento =
+			    ADDCOLUMNS ( ALL ( Pais[Pais] ), "@Var", [Var. 2023–2025 (%)] )
+			VAR Mayor = TOPN ( 1, Crecimiento, [@Var], DESC )
+			RETURN
+			    MAXX ( Mayor, Pais[Pais] ) & " (" & FORMAT ( MAXX ( Mayor, [@Var] ), "+0.0%" ) & ")"
+		formatString: @
+		lineageTag: 22039017-04ea-40d6-9894-488dda673445
+
+	column Columna
+		dataType: string
+		isHidden
+		lineageTag: 74e21c53-3c75-4cb2-b490-679ef13fc7d5
+		summarizeBy: none
+		sourceColumn: Columna
+
+	partition Medidas = m
+		mode: import
+		source =
+				let
+				    Origen = #table(type table [Columna = text], {})
+				in
+				    Origen
+
+	annotation PBI_ResultType = Table
+
