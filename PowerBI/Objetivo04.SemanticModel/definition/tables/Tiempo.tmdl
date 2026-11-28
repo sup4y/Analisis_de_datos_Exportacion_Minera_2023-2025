@@ -1,0 +1,38 @@
+table Tiempo
+	lineageTag: 5ef60ea4-9f88-4ef6-b3ea-369ae8ef699d
+
+	column IdTiempo
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 79255a03-121e-4bd7-98de-daa67df948a6
+		summarizeBy: none
+		sourceColumn: IdTiempo
+
+	column Anio
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: dce2974d-05c8-4433-943b-a76b870f8964
+		summarizeBy: none
+		sourceColumn: Anio
+
+	column Año
+		dataType: string
+		lineageTag: 715dacb0-b2dc-4883-940e-9d6fe1ee1064
+		summarizeBy: none
+		sourceColumn: Año
+
+	partition Tiempo = m
+		mode: import
+		source =
+				let
+				    Origen = Sql.Database(Servidor, BaseDatos),
+				    Tabla = Origen{[Schema = "dbo", Item = "Tiempo"]}[Data],
+				    Columnas = Table.SelectColumns(Tabla, {"IdTiempo", "Anio"}),
+				    ConAnio = Table.AddColumn(Columnas, "Año", each Text.From([Anio]), type text)
+				in
+				    ConAnio
+
+	annotation PBI_ResultType = Table
+

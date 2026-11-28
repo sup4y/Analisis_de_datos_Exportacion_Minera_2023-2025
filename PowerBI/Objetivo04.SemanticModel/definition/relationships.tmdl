@@ -1,0 +1,24 @@
+relationship 78aeb9a1-42c8-4b5e-9a34-1418aaaf5eea
+	fromColumn: DetalleExportacion.IdEmbarque
+	toColumn: Embarque.IdEmbarque
+
+relationship a74dfaec-a664-4090-8a9a-0527f89ef805
+	fromColumn: Embarque.IdTiempo
+	toColumn: Tiempo.IdTiempo
+
+relationship 167ab810-0f81-4748-bca5-b01c1b0149f0
+	fromColumn: Embarque.IdEmpresaTransporte
+	toColumn: EmpresaTransporte.IdEmpresaTransporte
+
+relationship 9600ac1f-c222-4b1e-b29c-c87e75dfa98e
+	fromColumn: Embarque.IdAlmacen
+	toColumn: Almacen.IdAlmacen
+
+relationship 7653d2a5-9056-474d-b80a-984187d69db0
+	fromColumn: Embarque.IdPuerto
+	toColumn: Puerto.IdPuerto
+
+relationship 694fe9f7-cef1-483b-9b77-aa18e8dfe785
+	fromColumn: Embarque.IdAduana
+	toColumn: Aduana.IdAduana
+

@@ -1,0 +1,30 @@
+table Puerto
+	lineageTag: 699755ab-b242-459a-9ff8-57f31c5652c5
+
+	column IdPuerto
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: d1474998-a3ea-4ce2-94bb-66d5c188d7f6
+		summarizeBy: none
+		sourceColumn: IdPuerto
+
+	column Puerto
+		dataType: string
+		lineageTag: c2554aca-1f6b-4ede-ac76-28ab2c176b22
+		summarizeBy: none
+		sourceColumn: Puerto
+
+	partition Puerto = m
+		mode: import
+		source =
+				let
+				    Origen = Sql.Database(Servidor, BaseDatos),
+				    Tabla = Origen{[Schema = "dbo", Item = "Puerto"]}[Data],
+				    Columnas = Table.SelectColumns(Tabla, {"IdPuerto", "Puerto"}),
+				    ConNoDeclarado = Table.InsertRows(Columnas, 0, {[IdPuerto = 0, Puerto = "NO DECLARADO"]})
+				in
+				    ConNoDeclarado
+
+	annotation PBI_ResultType = Table
+

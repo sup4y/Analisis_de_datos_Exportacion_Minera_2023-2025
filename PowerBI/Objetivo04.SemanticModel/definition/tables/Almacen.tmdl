@@ -1,0 +1,29 @@
+table Almacen
+	lineageTag: e081f052-ad41-4cbd-91c2-fcfc5bbd5053
+
+	column IdAlmacen
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: adbc8452-7e54-421d-bca9-d268c1e3384a
+		summarizeBy: none
+		sourceColumn: IdAlmacen
+
+	column Almacen
+		dataType: string
+		lineageTag: 3cc824c0-6705-483a-a7bb-f7b9997edf54
+		summarizeBy: none
+		sourceColumn: Almacen
+
+	partition Almacen = m
+		mode: import
+		source =
+				let
+				    Origen = Sql.Database(Servidor, BaseDatos),
+				    Tabla = Origen{[Schema = "dbo", Item = "Almacen"]}[Data],
+				    Columnas = Table.SelectColumns(Tabla, {"IdAlmacen", "Almacen"})
+				in
+				    Columnas
+
+	annotation PBI_ResultType = Table
+

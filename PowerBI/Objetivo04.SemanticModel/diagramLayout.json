@@ -1,0 +1,126 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 863.85240655067707,
+            "y": 267.46644321290682
+          },
+          "nodeIndex": "Medidas",
+          "nodeLineageTag": "565c2502-12d4-43c8-b0ea-973084428650",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 629.85240655067719,
+            "y": 178.85704811877611
+          },
+          "nodeIndex": "Aduana",
+          "nodeLineageTag": "8141b55a-ad42-41da-a30a-fb22efc4b3c0",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 86.2830709159042
+          },
+          "nodeIndex": "Almacen",
+          "nodeLineageTag": "e081f052-ad41-4cbd-91c2-fcfc5bbd5053",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 626.47585356393336,
+            "y": 562.50017895875953
+          },
+          "nodeIndex": "DetalleExportacion",
+          "nodeLineageTag": "b776ed79-62cc-4f74-a442-b6f9e8b90161",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 339.91282498953336,
+            "y": 219.67364592418272
+          },
+          "nodeIndex": "Embarque",
+          "nodeLineageTag": "d1830347-df6c-4548-98b4-49c833082252",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 308.8419440823285,
+            "y": 656.93288642581365
+          },
+          "nodeIndex": "EmpresaTransporte",
+          "nodeLineageTag": "e4c2f529-c7c6-486d-8ffc-8a1b84eadd7c",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 339.93046262106208,
+            "y": -50
+          },
+          "nodeIndex": "Puerto",
+          "nodeLineageTag": "699755ab-b242-459a-9ff8-57f31c5652c5",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50.514822873975618,
+            "y": 450.95706337257911
+          },
+          "nodeIndex": "Tiempo",
+          "nodeLineageTag": "5ef60ea4-9f88-4ef6-b3ea-369ae8ef699d",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "Todas las tablas",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Todas las tablas",
+  "defaultDiagram": "Todas las tablas"
+}

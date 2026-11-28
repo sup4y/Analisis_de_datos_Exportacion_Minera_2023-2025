@@ -1,0 +1,24 @@
+model Model
+	culture: es-ES
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: es-ES
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["Servidor", "BaseDatos", "Tiempo", "EmpresaTransporte", "Almacen", "Puerto", "Aduana", "Embarque", "DetalleExportacion", "Medidas"]
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Aduana
+ref table Almacen
+ref table DetalleExportacion
+ref table Embarque
+ref table EmpresaTransporte
+ref table Medidas
+ref table Puerto
+ref table Tiempo
+

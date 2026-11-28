@@ -1,0 +1,20 @@
+{
+  "name": "Objetivo 04 - Morado",
+  "dataColors": [
+    "#59347F",
+    "#8054AA",
+    "#C8B4E1",
+    "#ECE4F4",
+    "#3B2254",
+    "#A383C9",
+    "#D9C9EA",
+    "#BF9000",
+    "#7F6000",
+    "#A6A6A6",
+    "#7F7F7F",
+    "#D9D9D9"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#252423",
+  "tableAccent": "#59347F"
+}

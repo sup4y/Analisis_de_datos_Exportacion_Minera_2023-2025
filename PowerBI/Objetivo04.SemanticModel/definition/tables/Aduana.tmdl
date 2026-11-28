@@ -1,0 +1,29 @@
+table Aduana
+	lineageTag: 8141b55a-ad42-41da-a30a-fb22efc4b3c0
+
+	column IdAduana
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 046d9e7f-6e4b-4ebc-a341-411e89620c09
+		summarizeBy: none
+		sourceColumn: IdAduana
+
+	column Aduana
+		dataType: string
+		lineageTag: f99e7aa3-d6bf-468c-a67d-7659cc80175e
+		summarizeBy: none
+		sourceColumn: Aduana
+
+	partition Aduana = m
+		mode: import
+		source =
+				let
+				    Origen = Sql.Database(Servidor, BaseDatos),
+				    Tabla = Origen{[Schema = "dbo", Item = "Aduana"]}[Data],
+				    Columnas = Table.SelectColumns(Tabla, {"IdAduana", "Aduana"})
+				in
+				    Columnas
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,30 @@
+table EmpresaTransporte
+	lineageTag: e4c2f529-c7c6-486d-8ffc-8a1b84eadd7c
+
+	column IdEmpresaTransporte
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 1d9a8c6c-4b76-4923-9582-be9037578f82
+		summarizeBy: none
+		sourceColumn: IdEmpresaTransporte
+
+	column EmpresaTransporte
+		dataType: string
+		lineageTag: d33d6b12-9ca4-43e0-bf87-8119243bf464
+		summarizeBy: none
+		sourceColumn: EmpresaTransporte
+
+	partition EmpresaTransporte = m
+		mode: import
+		source =
+				let
+				    Origen = Sql.Database(Servidor, BaseDatos),
+				    Tabla = Origen{[Schema = "dbo", Item = "EmpresaTransporte"]}[Data],
+				    Columnas = Table.SelectColumns(Tabla, {"IdEmpresaTransporte", "EmpresaTransporte"}),
+				    ConNoDeclarado = Table.InsertRows(Columnas, 0, {[IdEmpresaTransporte = 0, EmpresaTransporte = "NO DECLARADO"]})
+				in
+				    ConNoDeclarado
+
+	annotation PBI_ResultType = Table
+

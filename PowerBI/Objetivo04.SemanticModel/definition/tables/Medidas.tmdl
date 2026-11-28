@@ -1,0 +1,258 @@
+table Medidas
+	lineageTag: 565c2502-12d4-43c8-b0ea-973084428650
+
+	measure Embarques = CALCULATE ( COUNTROWS ( Embarque ), KEEPFILTERS ( Embarque[Grupo] IN { "Mayor valor", "Resto" } ) )
+		formatString: #,0
+		lineageTag: 42fb13c4-fc4d-4232-b6cf-64dcda7add98
+
+	measure 'FOB (US$)' = CALCULATE ( SUM ( DetalleExportacion[US_FOB] ), KEEPFILTERS ( Embarque[Grupo] IN { "Mayor valor", "Resto" } ) )
+		formatString: #,0.00
+		lineageTag: 6bce6468-0978-409e-817f-c36e3a82204c
+
+	measure 'Umbral Q3 (US$)' =
+			CALCULATE (
+			    PERCENTILEX.INC ( Embarque, Embarque[FOB embarque], 0.75 ),
+			    REMOVEFILTERS (),
+			    Embarque[Grupo] IN { "Mayor valor", "Resto" }
+			)
+		formatString: #,0.00
+		displayFolder: Criterio
+		lineageTag: 60084357-39ed-4539-b979-d5e74a36b742
+
+	measure 'Embarques de mayor valor' = CALCULATE ( [Embarques], Embarque[Grupo] = "Mayor valor" )
+		formatString: #,0
+		displayFolder: Criterio
+		lineageTag: 3a83666b-b800-4089-bd5a-4969c1fe816e
+
+	measure 'Embarques del resto' = CALCULATE ( [Embarques], Embarque[Grupo] = "Resto" )
+		formatString: #,0
+		displayFolder: Criterio
+		lineageTag: 414398b5-d585-4c10-9752-4970bde3868d
+
+	measure '% de embarques' = DIVIDE ( [Embarques], CALCULATE ( [Embarques], REMOVEFILTERS ( Embarque[Grupo] ) ) )
+		formatString: 0.0%
+		displayFolder: Criterio
+		lineageTag: 3681ddf1-88ad-4ef0-8a92-910895be6ce9
+
+	measure 'FOB promedio por embarque (US$)' = DIVIDE ( [FOB (US$)], [Embarques] )
+		formatString: #,0.00
+		displayFolder: Criterio
+		lineageTag: 0ccc766b-8f7a-466f-a6c4-a5814b08e2b1
+
+	measure '% en mayor valor' =
+			DIVIDE (
+			    [Embarques de mayor valor],
+			    CALCULATE (
+			        [Embarques de mayor valor],
+			        REMOVEFILTERS ( EmpresaTransporte ),
+			        REMOVEFILTERS ( Almacen ),
+			        REMOVEFILTERS ( Puerto ),
+			        REMOVEFILTERS ( Aduana ),
+			        REMOVEFILTERS ( Embarque[Combinación] )
+			    )
+			)
+		formatString: 0.0%
+		displayFolder: Comparación
+		lineageTag: 689edfb0-ad1f-4476-9b6a-9d00842c2eb9
+
+	measure '% en resto' =
+			DIVIDE (
+			    [Embarques del resto],
+			    CALCULATE (
+			        [Embarques del resto],
+			        REMOVEFILTERS ( EmpresaTransporte ),
+			        REMOVEFILTERS ( Almacen ),
+			        REMOVEFILTERS ( Puerto ),
+			        REMOVEFILTERS ( Aduana ),
+			        REMOVEFILTERS ( Embarque[Combinación] )
+			    )
+			)
+		formatString: 0.0%
+		displayFolder: Comparación
+		lineageTag: 35de36d9-09ed-4a3b-8394-a5e678483249
+
+	measure 'Diferencia (pp)' =
+			VAR Mayor = [% en mayor valor]
+			VAR Resto = [% en resto]
+			RETURN
+			    IF ( NOT ISBLANK ( Mayor ) || NOT ISBLANK ( Resto ), ( Mayor - Resto ) * 100 )
+		formatString: +0.0;-0.0;0.0
+		displayFolder: Comparación
+		lineageTag: fcd5ab1d-2ae8-4305-912e-4ca15c2a7d0e
+
+	measure 'Transportista más asociado' =
+			VAR Tabla =
+			    FILTER (
+			        ADDCOLUMNS ( VALUES ( EmpresaTransporte[EmpresaTransporte] ), "@Valor", [Diferencia (pp)] ),
+			        NOT ISBLANK ( [@Valor] )
+			    )
+			VAR Elegido = TOPN ( 1, Tabla, [@Valor], DESC )
+			RETURN
+			    IF ( NOT ISEMPTY ( Tabla ), MAXX ( Elegido, EmpresaTransporte[EmpresaTransporte] ) & " · " & FORMAT ( MAXX ( Elegido, [@Valor] ), "+0.0;-0.0" ) & " pp" )
+		formatString: @
+		displayFolder: Comparación
+		lineageTag: a7034f00-c97f-4e07-b29a-8102ec1eb05b
+
+	measure 'Transportista menos asociado' =
+			VAR Tabla =
+			    FILTER (
+			        ADDCOLUMNS ( VALUES ( EmpresaTransporte[EmpresaTransporte] ), "@Valor", [Diferencia (pp)] ),
+			        NOT ISBLANK ( [@Valor] )
+			    )
+			VAR Elegido = TOPN ( 1, Tabla, [@Valor], ASC )
+			RETURN
+			    IF ( NOT ISEMPTY ( Tabla ), MAXX ( Elegido, EmpresaTransporte[EmpresaTransporte] ) & " · " & FORMAT ( MAXX ( Elegido, [@Valor] ), "+0.0;-0.0" ) & " pp" )
+		formatString: @
+		displayFolder: Comparación
+		lineageTag: 92ee7d98-d07b-4078-adbc-5054080f58d9
+
+	measure 'Almacén más asociado' =
+			VAR Tabla =
+			    FILTER (
+			        ADDCOLUMNS ( VALUES ( Almacen[Almacen] ), "@Valor", [Diferencia (pp)] ),
+			        NOT ISBLANK ( [@Valor] )
+			    )
+			VAR Elegido = TOPN ( 1, Tabla, [@Valor], DESC )
+			RETURN
+			    IF ( NOT ISEMPTY ( Tabla ), MAXX ( Elegido, Almacen[Almacen] ) & " · " & FORMAT ( MAXX ( Elegido, [@Valor] ), "+0.0;-0.0" ) & " pp" )
+		formatString: @
+		displayFolder: Comparación
+		lineageTag: 6d85773e-e33f-4193-80b2-8d044248d18e
+
+	measure 'Almacén menos asociado' =
+			VAR Tabla =
+			    FILTER (
+			        ADDCOLUMNS ( VALUES ( Almacen[Almacen] ), "@Valor", [Diferencia (pp)] ),
+			        NOT ISBLANK ( [@Valor] )
+			    )
+			VAR Elegido = TOPN ( 1, Tabla, [@Valor], ASC )
+			RETURN
+			    IF ( NOT ISEMPTY ( Tabla ), MAXX ( Elegido, Almacen[Almacen] ) & " · " & FORMAT ( MAXX ( Elegido, [@Valor] ), "+0.0;-0.0" ) & " pp" )
+		formatString: @
+		displayFolder: Comparación
+		lineageTag: 4d8f30cf-0485-4591-b972-e1b3082352e6
+
+	measure 'Puerto más asociado' =
+			VAR Tabla =
+			    FILTER (
+			        ADDCOLUMNS ( VALUES ( Puerto[Puerto] ), "@Valor", [Diferencia (pp)] ),
+			        NOT ISBLANK ( [@Valor] )
+			    )
+			VAR Elegido = TOPN ( 1, Tabla, [@Valor], DESC )
+			RETURN
+			    IF ( NOT ISEMPTY ( Tabla ), MAXX ( Elegido, Puerto[Puerto] ) & " · " & FORMAT ( MAXX ( Elegido, [@Valor] ), "+0.0;-0.0" ) & " pp" )
+		formatString: @
+		displayFolder: Comparación
+		lineageTag: 501e3353-78d7-414c-84e5-435660f59d67
+
+	measure 'Puerto menos asociado' =
+			VAR Tabla =
+			    FILTER (
+			        ADDCOLUMNS ( VALUES ( Puerto[Puerto] ), "@Valor", [Diferencia (pp)] ),
+			        NOT ISBLANK ( [@Valor] )
+			    )
+			VAR Elegido = TOPN ( 1, Tabla, [@Valor], ASC )
+			RETURN
+			    IF ( NOT ISEMPTY ( Tabla ), MAXX ( Elegido, Puerto[Puerto] ) & " · " & FORMAT ( MAXX ( Elegido, [@Valor] ), "+0.0;-0.0" ) & " pp" )
+		formatString: @
+		displayFolder: Comparación
+		lineageTag: be1fcdf6-6745-4f9a-a326-aa0b5b6bda08
+
+	measure 'Aduana más asociada' =
+			VAR Tabla =
+			    FILTER (
+			        ADDCOLUMNS ( VALUES ( Aduana[Aduana] ), "@Valor", [Diferencia (pp)] ),
+			        NOT ISBLANK ( [@Valor] )
+			    )
+			VAR Elegido = TOPN ( 1, Tabla, [@Valor], DESC )
+			RETURN
+			    IF ( NOT ISEMPTY ( Tabla ), MAXX ( Elegido, Aduana[Aduana] ) & " · " & FORMAT ( MAXX ( Elegido, [@Valor] ), "+0.0;-0.0" ) & " pp" )
+		formatString: @
+		displayFolder: Comparación
+		lineageTag: 78e93534-d2d0-463d-aa94-4041f6b23498
+
+	measure 'Aduana menos asociada' =
+			VAR Tabla =
+			    FILTER (
+			        ADDCOLUMNS ( VALUES ( Aduana[Aduana] ), "@Valor", [Diferencia (pp)] ),
+			        NOT ISBLANK ( [@Valor] )
+			    )
+			VAR Elegido = TOPN ( 1, Tabla, [@Valor], ASC )
+			RETURN
+			    IF ( NOT ISEMPTY ( Tabla ), MAXX ( Elegido, Aduana[Aduana] ) & " · " & FORMAT ( MAXX ( Elegido, [@Valor] ), "+0.0;-0.0" ) & " pp" )
+		formatString: @
+		displayFolder: Comparación
+		lineageTag: 2c23510c-6110-4ebc-a969-f205455380a9
+
+	measure 'Confianza (% de mayor valor)' = DIVIDE ( [Embarques de mayor valor], [Embarques] )
+		formatString: 0.0%
+		displayFolder: Combinaciones
+		lineageTag: 2774e1ab-4861-4ae9-a7eb-260596733cf6
+
+	measure Lift =
+			DIVIDE (
+			    [Confianza (% de mayor valor)],
+			    CALCULATE (
+			        [Confianza (% de mayor valor)],
+			        REMOVEFILTERS ( EmpresaTransporte ),
+			        REMOVEFILTERS ( Almacen ),
+			        REMOVEFILTERS ( Puerto ),
+			        REMOVEFILTERS ( Aduana ),
+			        REMOVEFILTERS ( Embarque[Combinación] )
+			    )
+			)
+		formatString: 0.00
+		displayFolder: Combinaciones
+		lineageTag: d1d9d1ee-e9de-4ec0-8da4-46e42cb0a7df
+
+	measure 'Combinación principal' =
+			VAR Tabla =
+			    FILTER (
+			        ADDCOLUMNS ( VALUES ( Embarque[Combinación] ), "@Valor", [Embarques de mayor valor] ),
+			        NOT ISBLANK ( [@Valor] )
+			    )
+			VAR Elegido = TOPN ( 1, Tabla, [@Valor], DESC )
+			RETURN
+			    IF ( NOT ISEMPTY ( Tabla ), MAXX ( Elegido, Embarque[Combinación] ) & " · " & FORMAT ( MAXX ( Elegido, [@Valor] ), "#,0" ) & " embarques de mayor valor" )
+		formatString: @
+		displayFolder: Combinaciones
+		lineageTag: 5c09dbd5-1790-4f9b-99ae-3904592c8cb5
+
+	measure 'Combinación con mayor lift' =
+			VAR Tabla =
+			    FILTER (
+			        ADDCOLUMNS (
+			            VALUES ( Embarque[Combinación] ),
+			            "@Embarques", [Embarques],
+			            "@Lift", [Lift]
+			        ),
+			        [@Embarques] >= 20 && NOT ISBLANK ( [@Lift] )
+			    )
+			VAR Elegido = TOPN ( 1, Tabla, [@Lift], DESC )
+			RETURN
+			    IF (
+			        NOT ISEMPTY ( Tabla ),
+			        MAXX ( Elegido, Embarque[Combinación] ) & " · lift "
+			            & FORMAT ( MAXX ( Elegido, [@Lift] ), "0.00" ) & " (" & MAXX ( Elegido, [@Embarques] ) & " embarques)"
+			    )
+		formatString: @
+		displayFolder: Combinaciones
+		lineageTag: bb52ea92-f046-499b-9a43-d49d039a5b3e
+
+	column Columna
+		dataType: string
+		isHidden
+		lineageTag: 129c4eef-7513-433b-ae3f-f0ee07a20988
+		summarizeBy: none
+		sourceColumn: Columna
+
+	partition Medidas = m
+		mode: import
+		source =
+				let
+				    Origen = #table(type table [Columna = text], {})
+				in
+				    Origen
+
+	annotation PBI_ResultType = Table
+

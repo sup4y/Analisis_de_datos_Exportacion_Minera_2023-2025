@@ -1,0 +1,119 @@
+table Embarque
+	lineageTag: d1830347-df6c-4548-98b4-49c833082252
+
+	column IdEmbarque
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 087faff7-c164-44f0-8548-12afc898236d
+		summarizeBy: none
+		sourceColumn: IdEmbarque
+
+	column DUA
+		dataType: int64
+		formatString: 0
+		lineageTag: d63208b1-3068-42d3-bb89-3910f0d94872
+		summarizeBy: none
+		sourceColumn: DUA
+
+	column IdTiempo
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 92e5017e-def7-46e0-932f-c909347f8435
+		summarizeBy: none
+		sourceColumn: IdTiempo
+
+	column IdEmpresaTransporte
+		dataType: double
+		isHidden
+		formatString: 0
+		lineageTag: 35a10c2b-8af3-47ab-93d4-2f1ea59d0f40
+		summarizeBy: none
+		sourceColumn: IdEmpresaTransporte
+
+	column IdAlmacen
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a274bc5d-d410-4f76-aff6-eb66ddd4bd82
+		summarizeBy: none
+		sourceColumn: IdAlmacen
+
+	column IdPuerto
+		dataType: double
+		isHidden
+		formatString: 0
+		lineageTag: a3a3a4fd-3b3e-4f8a-9bb2-a78eba636a31
+		summarizeBy: none
+		sourceColumn: IdPuerto
+
+	column IdAduana
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 7317464f-3f33-4711-bf40-5490fcc58629
+		summarizeBy: none
+		sourceColumn: IdAduana
+
+	column 'Año embarque'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 71e8a025-963b-4d3c-b6ce-7b9fb8ba6b5b
+		summarizeBy: none
+		sourceColumn: Año embarque
+
+	column 'FOB embarque'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: f49f1fd7-a456-4551-a7a6-780160a93ac9
+		summarizeBy: none
+		sourceColumn: FOB embarque
+
+	column Grupo =
+			VAR Periodo =
+			    FILTER (
+			        ALL ( Embarque[IdEmbarque], Embarque[Año embarque], Embarque[FOB embarque] ),
+			        Embarque[Año embarque] >= 2023 && Embarque[Año embarque] <= 2025
+			    )
+			VAR Q3 = PERCENTILEX.INC ( Periodo, Embarque[FOB embarque], 0.75 )
+			RETURN
+			    IF (
+			        Embarque[Año embarque] >= 2023 && Embarque[Año embarque] <= 2025,
+			        IF ( Embarque[FOB embarque] > Q3, "Mayor valor", "Resto" ),
+			        "Fuera del período"
+			    )
+		dataType: string
+		lineageTag: 5d090049-cf86-4ab8-b1c9-ebd6ed9435d5
+		summarizeBy: none
+
+	column Combinación =
+			RELATED ( EmpresaTransporte[EmpresaTransporte] ) & " + "
+			    & RELATED ( Almacen[Almacen] ) & " + "
+			    & RELATED ( Puerto[Puerto] )
+		dataType: string
+		lineageTag: 61effd59-ed05-4559-9a05-098439ea827b
+		summarizeBy: none
+
+	partition Embarque = m
+		mode: import
+		source =
+				let
+				    Origen = Sql.Database(Servidor, BaseDatos),
+				    Tabla = Origen{[Schema = "dbo", Item = "Embarque"]}[Data],
+				    Columnas = Table.SelectColumns(Tabla, {"IdEmbarque", "DUA", "IdTiempo", "IdEmpresaTransporte", "IdAlmacen", "IdPuerto", "IdAduana"}),
+				    SinDeclarar = Table.ReplaceValue(Columnas, null, 0, Replacer.ReplaceValue, {"IdEmpresaTransporte", "IdPuerto"}),
+				    Tiempo = Table.SelectColumns(Origen{[Schema = "dbo", Item = "Tiempo"]}[Data], {"IdTiempo", "Anio"}),
+				    UnirTiempo = Table.NestedJoin(SinDeclarar, {"IdTiempo"}, Tiempo, {"IdTiempo"}, "T", JoinKind.LeftOuter),
+				    ConAnio = Table.ExpandTableColumn(UnirTiempo, "T", {"Anio"}, {"Año embarque"}),
+				    Detalle = Origen{[Schema = "dbo", Item = "DetalleExportacion"]}[Data],
+				    FobPorEmbarque = Table.Group(Detalle, {"IdEmbarque"}, {{"FOB embarque", each List.Sum([US_FOB]), type number}}),
+				    UnirFob = Table.NestedJoin(ConAnio, {"IdEmbarque"}, FobPorEmbarque, {"IdEmbarque"}, "F", JoinKind.LeftOuter),
+				    ConFob = Table.ExpandTableColumn(UnirFob, "F", {"FOB embarque"}, {"FOB embarque"}),
+				    Tipos = Table.TransformColumnTypes(ConFob, {{"Año embarque", Int64.Type}, {"FOB embarque", type number}})
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table
+
