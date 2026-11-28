@@ -1,0 +1,76 @@
+table Tiempo
+	lineageTag: 0e7bcbef-31cb-49ba-9924-8fe5ab51230f
+
+	column IdTiempo
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 2da3f27c-532b-459d-8f82-bfd3edca634e
+		summarizeBy: none
+		sourceColumn: IdTiempo
+
+	column FechaEmbarque
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 24f005c4-cc48-4274-ad36-9deb835fc748
+		summarizeBy: none
+		sourceColumn: FechaEmbarque
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Anio
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 93e7afa3-e94c-410e-9b61-13fd246b948d
+		summarizeBy: none
+		sourceColumn: Anio
+
+	column Mes
+		dataType: int64
+		formatString: 0
+		lineageTag: 19e0bc10-ac08-46e7-bab5-640f9e6a8a74
+		summarizeBy: none
+		sourceColumn: Mes
+
+	column Año
+		dataType: string
+		lineageTag: cdb66b10-28d3-43cd-a611-88944743b209
+		summarizeBy: none
+		sourceColumn: Año
+
+	column Periodo
+		dataType: string
+		lineageTag: 7c6fbe1f-5419-42f2-bad5-bae60d831912
+		summarizeBy: none
+		sourceColumn: Periodo
+
+	column 'Nombre mes'
+		dataType: string
+		lineageTag: 986f4d98-6a4c-4cc7-b197-f8f9db2a4c72
+		summarizeBy: none
+		sourceColumn: Nombre mes
+		sortByColumn: Mes
+
+	column Trimestre
+		dataType: string
+		lineageTag: 80a4552d-f3bd-45a6-b415-8ff47c2c0a49
+		summarizeBy: none
+		sourceColumn: Trimestre
+
+	partition Tiempo = m
+		mode: import
+		source =
+				let
+				    Origen = Sql.Database(Servidor, BaseDatos),
+				    Tabla = Origen{[Schema = "dbo", Item = "Tiempo"]}[Data],
+				    Columnas = Table.SelectColumns(Tabla, {"IdTiempo", "FechaEmbarque", "Anio", "Mes"}),
+				    ConAnio = Table.AddColumn(Columnas, "Año", each Text.From([Anio]), type text),
+				    ConPeriodo = Table.AddColumn(ConAnio, "Periodo", each Text.From([Anio]) & "-" & Text.PadStart(Text.From([Mes]), 2, "0"), type text),
+				    ConNombre = Table.AddColumn(ConPeriodo, "Nombre mes", each {"Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"}{[Mes] - 1}, type text),
+				    ConTrimestre = Table.AddColumn(ConNombre, "Trimestre", each "T" & Text.From(Number.RoundUp([Mes] / 3)), type text)
+				in
+				    ConTrimestre
+
+	annotation PBI_ResultType = Table
+

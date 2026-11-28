@@ -1,0 +1,285 @@
+table Medidas
+	lineageTag: 34e279b1-4600-4b05-805d-e479bbe21e4f
+
+	measure 'Peso neto (kg)' =
+			CALCULATE (
+			    SUM ( DetalleExportacion[PesoNetoKg] ),
+			    KEEPFILTERS ( Tiempo[Anio] IN { 2023, 2024, 2025 } )
+			)
+		formatString: #,0
+		lineageTag: 0c33cf62-0283-49a0-a99c-38f68699e977
+
+	measure 'Promedio mensual (kg)' = AVERAGEX ( VALUES ( Tiempo[Periodo] ), [Peso neto (kg)] )
+		formatString: #,0
+		displayFolder: P01 Variación mensual
+		lineageTag: 2e1eaace-82fd-44e1-8c32-3256f4c5a584
+
+	measure 'Mes con mayor peso' =
+			VAR Tabla =
+			    FILTER (
+			        ADDCOLUMNS ( VALUES ( Tiempo[Periodo] ), "@Valor", [Peso neto (kg)] ),
+			        NOT ISBLANK ( [@Valor] )
+			    )
+			VAR Elegido = TOPN ( 1, Tabla, [@Valor], DESC )
+			RETURN
+			    IF ( NOT ISEMPTY ( Tabla ), MAXX ( Elegido, Tiempo[Periodo] ) & " · " & FORMAT ( MAXX ( Elegido, [@Valor] ), "#,0" ) & " kg" )
+		formatString: @
+		displayFolder: P01 Variación mensual
+		lineageTag: 8f2c851d-681c-4bd6-8b71-7045e8b29222
+
+	measure 'Mes con menor peso' =
+			VAR Tabla =
+			    FILTER (
+			        ADDCOLUMNS ( VALUES ( Tiempo[Periodo] ), "@Valor", [Peso neto (kg)] ),
+			        NOT ISBLANK ( [@Valor] )
+			    )
+			VAR Elegido = TOPN ( 1, Tabla, [@Valor], ASC )
+			RETURN
+			    IF ( NOT ISEMPTY ( Tabla ), MAXX ( Elegido, Tiempo[Periodo] ) & " · " & FORMAT ( MAXX ( Elegido, [@Valor] ), "#,0" ) & " kg" )
+		formatString: @
+		displayFolder: P01 Variación mensual
+		lineageTag: 8b4bfae0-42b4-4401-a1a6-a654d36e1bd3
+
+	measure 'Mes más alto' =
+			VAR Tabla =
+			    FILTER (
+			        ADDCOLUMNS ( VALUES ( Tiempo[Nombre mes] ), "@Valor", [Peso neto (kg)] ),
+			        NOT ISBLANK ( [@Valor] )
+			    )
+			VAR Elegido = TOPN ( 1, Tabla, [@Valor], DESC )
+			RETURN
+			    IF ( NOT ISEMPTY ( Tabla ), MAXX ( Elegido, Tiempo[Nombre mes] ) & " · " & FORMAT ( MAXX ( Elegido, [@Valor] ), "#,0" ) & " kg" )
+		formatString: @
+		displayFolder: P01 Variación mensual
+		lineageTag: ee57e285-6cc2-4ddd-9fec-2e630c550d2f
+
+	measure 'Mes más bajo' =
+			VAR Tabla =
+			    FILTER (
+			        ADDCOLUMNS ( VALUES ( Tiempo[Nombre mes] ), "@Valor", [Peso neto (kg)] ),
+			        NOT ISBLANK ( [@Valor] )
+			    )
+			VAR Elegido = TOPN ( 1, Tabla, [@Valor], ASC )
+			RETURN
+			    IF ( NOT ISEMPTY ( Tabla ), MAXX ( Elegido, Tiempo[Nombre mes] ) & " · " & FORMAT ( MAXX ( Elegido, [@Valor] ), "#,0" ) & " kg" )
+		formatString: @
+		displayFolder: P01 Variación mensual
+		lineageTag: 341365d2-9a9e-4253-98e0-6fb11ee91c27
+
+	measure 'Máximo ÷ mínimo (veces)' =
+			VAR Meses =
+			    FILTER (
+			        ADDCOLUMNS ( VALUES ( Tiempo[Nombre mes] ), "@Peso", [Peso neto (kg)] ),
+			        NOT ISBLANK ( [@Peso] )
+			    )
+			RETURN
+			    DIVIDE ( MAXX ( Meses, [@Peso] ), MINX ( Meses, [@Peso] ) )
+		formatString: 0.00
+		displayFolder: P01 Variación mensual
+		lineageTag: aba934a3-903d-4023-a683-347c734ef127
+
+	measure 'Participación mensual (%)' = DIVIDE ( [Peso neto (kg)], CALCULATE ( [Peso neto (kg)], ALLEXCEPT ( Tiempo, Tiempo[Año], Tiempo[Anio] ) ) )
+		formatString: 0.0%
+		displayFolder: P02 Estacionalidad
+		lineageTag: 61e9f62f-5014-427c-9cc4-0ea6e38b06ae
+
+	measure 'Índice estacional' =
+			AVERAGEX (
+			    VALUES ( Tiempo[Mes] ),
+			    CALCULATE ( AVERAGEX ( VALUES ( Tiempo[Año] ), [Participación mensual (%)] ) )
+			) * 1200
+		formatString: 0.0
+		displayFolder: P02 Estacionalidad
+		lineageTag: 7acc50d1-2b90-4878-b381-c41fd2d51018
+
+	measure 'Clasificación estacional' =
+			VAR Indice = [Índice estacional]
+			RETURN
+			    IF (
+			        ISINSCOPE ( Tiempo[Nombre mes] ) && NOT ISBLANK ( Indice ),
+			        SWITCH ( TRUE (), Indice >= 110, "Pico", Indice <= 90, "Valle", "Normal" )
+			    )
+		formatString: @
+		displayFolder: P02 Estacionalidad
+		lineageTag: 6959e7ca-7c32-4d7e-be88-19c6dc4d4048
+
+	measure 'Mes pico principal' =
+			VAR Tabla =
+			    FILTER (
+			        ADDCOLUMNS ( VALUES ( Tiempo[Nombre mes] ), "@Valor", [Índice estacional] ),
+			        NOT ISBLANK ( [@Valor] )
+			    )
+			VAR Elegido = TOPN ( 1, Tabla, [@Valor], DESC )
+			RETURN
+			    IF ( NOT ISEMPTY ( Tabla ), MAXX ( Elegido, Tiempo[Nombre mes] ) & " · " & "índice " & FORMAT ( MAXX ( Elegido, [@Valor] ), "0.0" ) )
+		formatString: @
+		displayFolder: P02 Estacionalidad
+		lineageTag: 740edf4a-eac8-4736-9091-8f5dd0dedea8
+
+	measure 'Mes valle principal' =
+			VAR Tabla =
+			    FILTER (
+			        ADDCOLUMNS ( VALUES ( Tiempo[Nombre mes] ), "@Valor", [Índice estacional] ),
+			        NOT ISBLANK ( [@Valor] )
+			    )
+			VAR Elegido = TOPN ( 1, Tabla, [@Valor], ASC )
+			RETURN
+			    IF ( NOT ISEMPTY ( Tabla ), MAXX ( Elegido, Tiempo[Nombre mes] ) & " · " & "índice " & FORMAT ( MAXX ( Elegido, [@Valor] ), "0.0" ) )
+		formatString: @
+		displayFolder: P02 Estacionalidad
+		lineageTag: 467c80f6-a0dd-484c-bb46-0677af1c069c
+
+	measure 'Trimestre de mayor actividad' =
+			VAR Tabla =
+			    FILTER (
+			        ADDCOLUMNS ( VALUES ( Tiempo[Trimestre] ), "@Valor", [Índice estacional] ),
+			        NOT ISBLANK ( [@Valor] )
+			    )
+			VAR Elegido = TOPN ( 1, Tabla, [@Valor], DESC )
+			RETURN
+			    IF ( NOT ISEMPTY ( Tabla ), MAXX ( Elegido, Tiempo[Trimestre] ) & " · " & "índice " & FORMAT ( MAXX ( Elegido, [@Valor] ), "0.0" ) )
+		formatString: @
+		displayFolder: P02 Estacionalidad
+		lineageTag: 44b32fed-345d-4888-8b3f-3a09aefacfe1
+
+	measure 'Trimestre de menor actividad' =
+			VAR Tabla =
+			    FILTER (
+			        ADDCOLUMNS ( VALUES ( Tiempo[Trimestre] ), "@Valor", [Índice estacional] ),
+			        NOT ISBLANK ( [@Valor] )
+			    )
+			VAR Elegido = TOPN ( 1, Tabla, [@Valor], ASC )
+			RETURN
+			    IF ( NOT ISEMPTY ( Tabla ), MAXX ( Elegido, Tiempo[Trimestre] ) & " · " & "índice " & FORMAT ( MAXX ( Elegido, [@Valor] ), "0.0" ) )
+		formatString: @
+		displayFolder: P02 Estacionalidad
+		lineageTag: 13b46e62-7b0f-4d7e-8b3f-66fec51200d5
+
+	measure 'CV mensual (%)' =
+			VAR Participaciones =
+			    FILTER (
+			        ADDCOLUMNS ( VALUES ( Tiempo[Año] ), "@Part", [Participación mensual (%)] ),
+			        NOT ISBLANK ( [@Part] )
+			    )
+			RETURN
+			    IF (
+			        COUNTROWS ( Participaciones ) > 1,
+			        DIVIDE ( STDEVX.S ( Participaciones, [@Part] ), AVERAGEX ( Participaciones, [@Part] ) )
+			    )
+		formatString: 0.0%
+		displayFolder: P03 Regularidad
+		lineageTag: b27a73da-dd2f-4d94-b727-ae657a85e095
+
+	measure Regularidad =
+			VAR CV = [CV mensual (%)]
+			RETURN
+			    IF ( NOT ISBLANK ( CV ), SWITCH ( TRUE (), CV <= 0.10, "Alta", CV <= 0.20, "Media", "Baja" ) )
+		formatString: @
+		displayFolder: P03 Regularidad
+		lineageTag: 2d0cdc62-4b0d-4f73-8ac4-edf9ae1fa7d6
+
+	measure Registros = CALCULATE ( COUNTROWS ( DetalleExportacion ), KEEPFILTERS ( Tiempo[Anio] IN { 2023, 2024, 2025 } ) )
+		formatString: #,0
+		displayFolder: P03 Regularidad
+		lineageTag: 53efcff1-fe28-45dd-a0a7-7eb0bd092d22
+
+	measure 'Mediana por registro (kg)' = CALCULATE ( MEDIAN ( DetalleExportacion[PesoNetoKg] ), KEEPFILTERS ( Tiempo[Anio] IN { 2023, 2024, 2025 } ) )
+		formatString: #,0
+		displayFolder: P03 Regularidad
+		lineageTag: b299b3a9-92d7-49a1-ada3-43412e5f8b77
+
+	measure 'Q1 por registro (kg)' = CALCULATE ( PERCENTILE.INC ( DetalleExportacion[PesoNetoKg], 0.25 ), KEEPFILTERS ( Tiempo[Anio] IN { 2023, 2024, 2025 } ) )
+		formatString: #,0
+		isHidden
+		displayFolder: P03 Regularidad
+		lineageTag: 7a7a4beb-1385-48b4-aec4-6a24e52eee9e
+
+	measure 'Q3 por registro (kg)' = CALCULATE ( PERCENTILE.INC ( DetalleExportacion[PesoNetoKg], 0.75 ), KEEPFILTERS ( Tiempo[Anio] IN { 2023, 2024, 2025 } ) )
+		formatString: #,0
+		isHidden
+		displayFolder: P03 Regularidad
+		lineageTag: fe991b8e-235c-4d67-8e89-1a03ce082ba4
+
+	measure 'RIC por registro (kg)' = [Q3 por registro (kg)] - [Q1 por registro (kg)]
+		formatString: #,0
+		displayFolder: P03 Regularidad
+		lineageTag: 7d0911d4-334e-496c-8f2b-6c83fdc8ae59
+
+	measure Atípicos =
+			VAR Q1 = [Q1 por registro (kg)]
+			VAR Q3 = [Q3 por registro (kg)]
+			VAR RIC = Q3 - Q1
+			RETURN
+			    IF (
+			        NOT ISBLANK ( RIC ),
+			        CALCULATE (
+			            COUNTROWS (
+			                FILTER (
+			                    DetalleExportacion,
+			                    DetalleExportacion[PesoNetoKg] < Q1 - 1.5 * RIC
+			                        || DetalleExportacion[PesoNetoKg] > Q3 + 1.5 * RIC
+			                )
+			            ),
+			            KEEPFILTERS ( Tiempo[Anio] IN { 2023, 2024, 2025 } )
+			        ) + 0
+			    )
+		formatString: 0
+		displayFolder: P03 Regularidad
+		lineageTag: e6e67cbd-d387-4115-8bd5-63e246293864
+
+	measure 'Mes más regular' =
+			VAR Tabla =
+			    FILTER (
+			        ADDCOLUMNS ( VALUES ( Tiempo[Nombre mes] ), "@Valor", [CV mensual (%)] ),
+			        NOT ISBLANK ( [@Valor] )
+			    )
+			VAR Elegido = TOPN ( 1, Tabla, [@Valor], ASC )
+			RETURN
+			    IF ( NOT ISEMPTY ( Tabla ), MAXX ( Elegido, Tiempo[Nombre mes] ) & " · " & "CV " & FORMAT ( MAXX ( Elegido, [@Valor] ), "0.0%" ) )
+		formatString: @
+		displayFolder: P03 Regularidad
+		lineageTag: 55bc3c34-48b0-44c6-a3e2-4010e5093f7a
+
+	measure 'Mes menos regular' =
+			VAR Tabla =
+			    FILTER (
+			        ADDCOLUMNS ( VALUES ( Tiempo[Nombre mes] ), "@Valor", [CV mensual (%)] ),
+			        NOT ISBLANK ( [@Valor] )
+			    )
+			VAR Elegido = TOPN ( 1, Tabla, [@Valor], DESC )
+			RETURN
+			    IF ( NOT ISEMPTY ( Tabla ), MAXX ( Elegido, Tiempo[Nombre mes] ) & " · " & "CV " & FORMAT ( MAXX ( Elegido, [@Valor] ), "0.0%" ) )
+		formatString: @
+		displayFolder: P03 Regularidad
+		lineageTag: 2e93c84e-cc2d-4890-9999-d08ad9f18d68
+
+	measure 'Trimestre más homogéneo' =
+			VAR Tabla =
+			    FILTER (
+			        ADDCOLUMNS ( VALUES ( Tiempo[Trimestre] ), "@Valor", [RIC por registro (kg)] ),
+			        NOT ISBLANK ( [@Valor] )
+			    )
+			VAR Elegido = TOPN ( 1, Tabla, [@Valor], ASC )
+			RETURN
+			    IF ( NOT ISEMPTY ( Tabla ), MAXX ( Elegido, Tiempo[Trimestre] ) & " · " & "RIC " & FORMAT ( MAXX ( Elegido, [@Valor] ), "#,0" ) & " kg" )
+		formatString: @
+		displayFolder: P03 Regularidad
+		lineageTag: 3010ab02-5057-42cd-b33a-44ec950e9a2a
+
+	column Columna
+		dataType: string
+		isHidden
+		lineageTag: d846da7d-fae2-40b3-9e99-accfe75e827c
+		summarizeBy: none
+		sourceColumn: Columna
+
+	partition Medidas = m
+		mode: import
+		source =
+				let
+				    Origen = #table(type table [Columna = text], {})
+				in
+				    Origen
+
+	annotation PBI_ResultType = Table
+

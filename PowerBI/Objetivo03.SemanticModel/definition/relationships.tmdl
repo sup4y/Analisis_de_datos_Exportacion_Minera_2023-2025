@@ -1,0 +1,12 @@
+relationship 0f2c0e73-a49c-4f91-9c8b-8e1b6b95f26f
+	fromColumn: DetalleExportacion.IdEmbarque
+	toColumn: Embarque.IdEmbarque
+
+relationship 38543497-13f7-48fb-98ac-b36f53cd715d
+	fromColumn: Embarque.IdTiempo
+	toColumn: Tiempo.IdTiempo
+
+relationship 14ce0be7-b870-4319-bdd2-c3c251725be0
+	fromColumn: Embarque.IdPais
+	toColumn: Pais.IdPais
+

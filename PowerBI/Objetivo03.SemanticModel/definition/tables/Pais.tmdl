@@ -1,0 +1,29 @@
+table Pais
+	lineageTag: 95db5940-b947-406f-996e-c84b4a6f0c83
+
+	column IdPais
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 1f824eff-3028-4494-bada-7bf0e9107a04
+		summarizeBy: none
+		sourceColumn: IdPais
+
+	column Pais
+		dataType: string
+		lineageTag: 37d9c522-01a6-4be7-8f63-abe4c808bd8f
+		summarizeBy: none
+		sourceColumn: Pais
+
+	partition Pais = m
+		mode: import
+		source =
+				let
+				    Origen = Sql.Database(Servidor, BaseDatos),
+				    Tabla = Origen{[Schema = "dbo", Item = "Pais"]}[Data],
+				    Columnas = Table.SelectColumns(Tabla, {"IdPais", "Pais"})
+				in
+				    Columnas
+
+	annotation PBI_ResultType = Table
+
