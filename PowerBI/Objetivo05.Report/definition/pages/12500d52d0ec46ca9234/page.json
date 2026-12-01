@@ -1,0 +1,8 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/1.0.0/schema.json",
+  "name": "12500d52d0ec46ca9234",
+  "displayName": "P01 Real 2026 vs. 2025",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280
+}

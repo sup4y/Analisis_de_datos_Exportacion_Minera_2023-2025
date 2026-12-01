@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Objetivo05"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "d66517c6-a65c-4da8-8e3d-1dfd065cc6a7"
+  }
+}

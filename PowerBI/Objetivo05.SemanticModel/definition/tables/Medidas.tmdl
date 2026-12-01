@@ -1,0 +1,198 @@
+table Medidas
+	lineageTag: 5187c3fc-3c7b-415d-8666-88ac073a0ad7
+
+	measure 'Peso neto (kg)' = SUM ( DetalleExportacion[PesoNetoKg] )
+		formatString: #,0
+		lineageTag: 245e5397-a28c-4e05-ba1b-1632100ee5ac
+
+	measure 'Real Ene–Jun 2026 (kg)' = CALCULATE ( [Peso neto (kg)], Tiempo[Anio] = 2026, KEEPFILTERS ( Tiempo[Mes] <= 6 ) )
+		formatString: #,0
+		displayFolder: P01 Real
+		lineageTag: 4f0b44e4-3616-4d96-abf5-84cb270a4023
+
+	measure 'Real Ene–Jun 2025 (kg)' = CALCULATE ( [Peso neto (kg)], Tiempo[Anio] = 2025, KEEPFILTERS ( Tiempo[Mes] <= 6 ) )
+		formatString: #,0
+		displayFolder: P01 Real
+		lineageTag: 7bf12d53-e899-4f9f-8135-8bf7d9d37fb7
+
+	measure 'Variación 2026 vs. 2025 (kg)' = [Real Ene–Jun 2026 (kg)] - [Real Ene–Jun 2025 (kg)]
+		formatString: +#,0;-#,0;0
+		displayFolder: P01 Real
+		lineageTag: b4637257-99f2-48d6-bfee-e9e9607edcc8
+
+	measure 'Variación 2026 vs. 2025 (%)' = DIVIDE ( [Real Ene–Jun 2026 (kg)], [Real Ene–Jun 2025 (kg)] ) - 1
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: P01 Real
+		lineageTag: 17ffabcb-98f1-443c-8dc8-43ab3d179f0e
+
+	measure 'Tendencia (kg por mes)' =
+			-- Pendiente de la regresión con variables ficticias de mes:
+			-- β₁ = (peso 2025 − peso 2023) ÷ 288
+			DIVIDE (
+			    CALCULATE ( [Peso neto (kg)], REMOVEFILTERS ( Tiempo ), Tiempo[Anio] = 2025 )
+			        - CALCULATE ( [Peso neto (kg)], REMOVEFILTERS ( Tiempo ), Tiempo[Anio] = 2023 ),
+			    288
+			)
+		formatString: #,0
+		displayFolder: P02 Modelo
+		lineageTag: 5eb1d1c0-dfcb-43ad-b640-6201af09403c
+
+	measure 'Error estándar del modelo (kg)' =
+			-- s = √( SSE ÷ 23 ), con 36 meses y 13 parámetros
+			VAR Tendencia = [Tendencia (kg por mes)]
+			VAR Meses =
+			    CROSSJOIN (
+			        SELECTCOLUMNS ( GENERATESERIES ( 2023, 2025, 1 ), "@Anio", [Value] ),
+			        SELECTCOLUMNS ( GENERATESERIES ( 1, 12, 1 ), "@Mes", [Value] )
+			    )
+			VAR SSE =
+			    SUMX (
+			        Meses,
+			        VAR A = [@Anio]
+			        VAR M = [@Mes]
+			        VAR PesoReal = CALCULATE ( [Peso neto (kg)], REMOVEFILTERS ( Tiempo ), Tiempo[Anio] = A, Tiempo[Mes] = M )
+			        VAR Promedio =
+			            CALCULATE ( [Peso neto (kg)], REMOVEFILTERS ( Tiempo ), Tiempo[Mes] = M, Tiempo[Anio] IN { 2023, 2024, 2025 } ) / 3
+			        RETURN
+			            ( PesoReal - Promedio - Tendencia * 12 * ( A - 2024 ) ) ^ 2
+			    )
+			RETURN
+			    IF ( HASONEVALUE ( Pais[Pais] ), SQRT ( SSE / 23 ) )
+		formatString: #,0
+		displayFolder: P02 Modelo
+		lineageTag: 4d38c9b9-7d60-4ecf-a99e-4cfab4abd08b
+
+	measure 'Pronóstico base (kg)' =
+			-- Un país y un mes: promedio del mes en 2023–2025 + 24 × tendencia (sin recortar)
+			VAR MesActual = SELECTEDVALUE ( Tiempo[Mes] )
+			RETURN
+			    IF (
+			        HASONEVALUE ( Pais[Pais] ) && NOT ISBLANK ( MesActual ) && MesActual <= 6,
+			        CALCULATE (
+			            [Peso neto (kg)],
+			            REMOVEFILTERS ( Tiempo ),
+			            Tiempo[Mes] = MesActual,
+			            Tiempo[Anio] IN { 2023, 2024, 2025 }
+			        ) / 3
+			            + 24 * [Tendencia (kg por mes)]
+			    )
+		formatString: #,0
+		isHidden
+		displayFolder: P02 Modelo
+		lineageTag: 91eed0b3-d701-4c4b-be79-a281c748a3ff
+
+	measure 'Margen 95 % (kg)' =
+			-- t(0,975; 23) × s × √1,5  (√(1 + x₀ᵀ(XᵀX)⁻¹x₀) = √1,5 en todos los meses pronosticados)
+			T.INV.2T ( 0.05, 23 ) * [Error estándar del modelo (kg)] * SQRT ( 1.5 )
+		formatString: #,0
+		isHidden
+		displayFolder: P02 Modelo
+		lineageTag: ab24b2ab-fe06-42a9-a10f-33a519dcdf6d
+
+	measure 'Pronóstico (kg)' =
+			SUMX (
+			    CROSSJOIN ( VALUES ( Pais[Pais] ), FILTER ( VALUES ( Tiempo[Mes] ), Tiempo[Mes] <= 6 ) ),
+			    VAR Base = [Pronóstico base (kg)]
+			    RETURN
+			        IF ( NOT ISBLANK ( Base ), MAX ( Base, 0 ) )
+			)
+		formatString: #,0
+		displayFolder: P02 Modelo
+		lineageTag: 9d233ce6-c3f0-4739-b4d6-fe573ed9b51a
+
+	measure 'Límite inferior 95 % (kg)' =
+			SUMX (
+			    CROSSJOIN ( VALUES ( Pais[Pais] ), FILTER ( VALUES ( Tiempo[Mes] ), Tiempo[Mes] <= 6 ) ),
+			    VAR Base = [Pronóstico base (kg)]
+			    RETURN
+			        IF ( NOT ISBLANK ( Base ), MAX ( Base - [Margen 95 % (kg)], 0 ) )
+			)
+		formatString: #,0
+		displayFolder: P02 Modelo
+		lineageTag: 3c608963-203d-4080-ba4b-3a9bfd3444fa
+
+	measure 'Límite superior 95 % (kg)' =
+			SUMX (
+			    CROSSJOIN ( VALUES ( Pais[Pais] ), FILTER ( VALUES ( Tiempo[Mes] ), Tiempo[Mes] <= 6 ) ),
+			    VAR Base = [Pronóstico base (kg)]
+			    RETURN
+			        IF ( NOT ISBLANK ( Base ), Base + [Margen 95 % (kg)] )
+			)
+		formatString: #,0
+		displayFolder: P02 Modelo
+		lineageTag: 4303ad98-2b91-40df-977b-b3b4a8d58046
+
+	measure 'Variación estimada vs. 2025 (%)' = DIVIDE ( [Pronóstico (kg)], [Real Ene–Jun 2025 (kg)] ) - 1
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: P02 Modelo
+		lineageTag: ca09ed34-ab0d-4ed1-9295-e69ec7bec4c6
+
+	measure 'Diferencia real − estimado (kg)' = [Real Ene–Jun 2026 (kg)] - [Pronóstico (kg)]
+		formatString: +#,0;-#,0;0
+		displayFolder: P03 Comparación
+		lineageTag: e4a577ee-24c1-45f7-8637-a6b651d577fe
+
+	measure 'Diferencia (% del estimado)' = DIVIDE ( [Diferencia real − estimado (kg)], [Pronóstico (kg)] )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: P03 Comparación
+		lineageTag: 01f0fe70-3960-4706-b932-cf81104d0e5b
+
+	measure 'MAE (kg)' =
+			AVERAGEX (
+			    CROSSJOIN ( VALUES ( Pais[Pais] ), FILTER ( VALUES ( Tiempo[Mes] ), Tiempo[Mes] <= 6 ) ),
+			    ABS ( [Real Ene–Jun 2026 (kg)] - [Pronóstico (kg)] )
+			)
+		formatString: #,0
+		displayFolder: P03 Comparación
+		lineageTag: 141c448b-7479-4133-b388-b65705fba29d
+
+	measure 'MAPE (%)' =
+			AVERAGEX (
+			    CROSSJOIN ( VALUES ( Pais[Pais] ), FILTER ( VALUES ( Tiempo[Mes] ), Tiempo[Mes] <= 6 ) ),
+			    DIVIDE ( ABS ( [Real Ene–Jun 2026 (kg)] - [Pronóstico (kg)] ), [Real Ene–Jun 2026 (kg)] )
+			)
+		formatString: 0.0%
+		displayFolder: P03 Comparación
+		lineageTag: d32d326f-0a78-484b-a916-b20c03b16da1
+
+	measure 'Meses dentro del intervalo' =
+			SUMX (
+			    CROSSJOIN ( VALUES ( Pais[Pais] ), FILTER ( VALUES ( Tiempo[Mes] ), Tiempo[Mes] <= 6 ) ),
+			    VAR PesoReal = [Real Ene–Jun 2026 (kg)]
+			    RETURN
+			        IF ( PesoReal >= [Límite inferior 95 % (kg)] && PesoReal <= [Límite superior 95 % (kg)], 1, 0 )
+			)
+		formatString: 0
+		displayFolder: P03 Comparación
+		lineageTag: 193d18bd-7b0f-4a3b-a4a1-cc54e7b61c0f
+
+	measure 'Meses evaluados' = COUNTROWS ( CROSSJOIN ( VALUES ( Pais[Pais] ), FILTER ( VALUES ( Tiempo[Mes] ), Tiempo[Mes] <= 6 ) ) )
+		formatString: 0
+		displayFolder: P03 Comparación
+		lineageTag: a96cf3a5-c98a-4450-8e7d-4aee1d545609
+
+	measure 'Dentro del intervalo' =
+			VAR Evaluados = [Meses evaluados]
+			RETURN
+			    IF ( Evaluados > 0, [Meses dentro del intervalo] & " de " & Evaluados & " meses" )
+		formatString: @
+		displayFolder: P03 Comparación
+		lineageTag: 2c020961-7965-4ae4-8c03-b263bbd1dbf6
+
+	column Columna
+		dataType: string
+		isHidden
+		lineageTag: 16a752c3-70d5-4c34-bc1b-eff8f3ddbdd5
+		summarizeBy: none
+		sourceColumn: Columna
+
+	partition Medidas = m
+		mode: import
+		source =
+				let
+				    Origen = #table(type table [Columna = text], {})
+				in
+				    Origen
+
+	annotation PBI_ResultType = Table
+

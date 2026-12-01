@@ -1,0 +1,39 @@
+table Embarque
+	lineageTag: 71c827c6-661e-4e67-809e-5fd40a6bc77f
+
+	column IdEmbarque
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a95c7d2d-98cc-411f-88e4-5533a430ec98
+		summarizeBy: none
+		sourceColumn: IdEmbarque
+
+	column IdTiempo
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 1f1245ca-612d-4320-b641-f5f4f95c768a
+		summarizeBy: none
+		sourceColumn: IdTiempo
+
+	column IdPais
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 9a05343a-829f-4201-a268-333dc60dc9ed
+		summarizeBy: none
+		sourceColumn: IdPais
+
+	partition Embarque = m
+		mode: import
+		source =
+				let
+				    Origen = Sql.Database(Servidor, BaseDatos),
+				    Tabla = Origen{[Schema = "dbo", Item = "Embarque"]}[Data],
+				    Columnas = Table.SelectColumns(Tabla, {"IdEmbarque", "IdTiempo", "IdPais"})
+				in
+				    Columnas
+
+	annotation PBI_ResultType = Table
+

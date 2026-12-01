@@ -1,0 +1,10 @@
+expression Servidor = "localhost" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 2458e6ff-6b7c-4be6-87b9-31ee93eb1efb
+
+	annotation PBI_ResultType = Text
+
+expression BaseDatos = "ExportacionesCobre" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 3cf52f7d-280e-4d42-b1c9-4baf380052e5
+
+	annotation PBI_ResultType = Text
+

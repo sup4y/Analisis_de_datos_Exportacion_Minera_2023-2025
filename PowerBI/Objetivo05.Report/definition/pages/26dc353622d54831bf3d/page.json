@@ -1,0 +1,8 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/1.0.0/schema.json",
+  "name": "26dc353622d54831bf3d",
+  "displayName": "P03 Real vs. estimado",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280
+}

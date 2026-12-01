@@ -1,0 +1,152 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "3ad5ec5a72f7458699ee",
+  "position": {
+    "x": 20,
+    "y": 505,
+    "z": 2,
+    "width": 610,
+    "height": 200,
+    "tabOrder": 2
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Pais"
+                    }
+                  },
+                  "Property": "Pais"
+                }
+              },
+              "queryRef": "Pais.Pais",
+              "nativeQueryRef": "Pais"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Real Ene–Jun 2025 (kg)"
+                }
+              },
+              "queryRef": "Medidas.Real Ene–Jun 2025 (kg)",
+              "nativeQueryRef": "Real Ene–Jun 2025 (kg)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Real Ene–Jun 2026 (kg)"
+                }
+              },
+              "queryRef": "Medidas.Real Ene–Jun 2026 (kg)",
+              "nativeQueryRef": "Real Ene–Jun 2026 (kg)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Variación 2026 vs. 2025 (kg)"
+                }
+              },
+              "queryRef": "Medidas.Variación 2026 vs. 2025 (kg)",
+              "nativeQueryRef": "Variación 2026 vs. 2025 (kg)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Variación 2026 vs. 2025 (%)"
+                }
+              },
+              "queryRef": "Medidas.Variación 2026 vs. 2025 (%)",
+              "nativeQueryRef": "Variación 2026 vs. 2025 (%)"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Medidas"
+                  }
+                },
+                "Property": "Real Ene–Jun 2026 (kg)"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Tabla 1. Variación del peso neto por país, enero–junio 2025 y 2026'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#00545C'"
+                    }
+                  }
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

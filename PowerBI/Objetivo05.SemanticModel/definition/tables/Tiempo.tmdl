@@ -1,0 +1,53 @@
+table Tiempo
+	lineageTag: 722117f2-06f1-4dd3-983c-ccf5c7d0c643
+
+	column IdTiempo
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: fec419e0-cea2-450c-a3d7-9aad4c1a2f2a
+		summarizeBy: none
+		sourceColumn: IdTiempo
+
+	column Anio
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 6ec643ce-9c26-41d9-8c72-0c82cf37ebeb
+		summarizeBy: none
+		sourceColumn: Anio
+
+	column Mes
+		dataType: int64
+		formatString: 0
+		lineageTag: d0bfc5a7-3c38-4ff0-846c-b296032aa296
+		summarizeBy: none
+		sourceColumn: Mes
+
+	column Año
+		dataType: string
+		lineageTag: 94c843ce-cb32-4e44-9814-1e4d9ead1516
+		summarizeBy: none
+		sourceColumn: Año
+
+	column 'Nombre mes'
+		dataType: string
+		lineageTag: c7d9c3bf-f356-4935-8ee6-73c82855804e
+		summarizeBy: none
+		sourceColumn: Nombre mes
+		sortByColumn: Mes
+
+	partition Tiempo = m
+		mode: import
+		source =
+				let
+				    Origen = Sql.Database(Servidor, BaseDatos),
+				    Tabla = Origen{[Schema = "dbo", Item = "Tiempo"]}[Data],
+				    Columnas = Table.SelectColumns(Tabla, {"IdTiempo", "Anio", "Mes"}),
+				    ConAnio = Table.AddColumn(Columnas, "Año", each Text.From([Anio]), type text),
+				    ConNombre = Table.AddColumn(ConAnio, "Nombre mes", each {"Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"}{[Mes] - 1}, type text)
+				in
+				    ConNombre
+
+	annotation PBI_ResultType = Table
+

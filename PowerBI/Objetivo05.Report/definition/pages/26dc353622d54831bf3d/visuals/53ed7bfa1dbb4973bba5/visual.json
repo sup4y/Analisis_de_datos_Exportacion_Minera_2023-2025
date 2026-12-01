@@ -1,0 +1,222 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "53ed7bfa1dbb4973bba5",
+  "position": {
+    "x": 20,
+    "y": 505,
+    "z": 3,
+    "width": 1240,
+    "height": 200,
+    "tabOrder": 3
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Pais"
+                    }
+                  },
+                  "Property": "Pais"
+                }
+              },
+              "queryRef": "Pais.Pais",
+              "nativeQueryRef": "Pais"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Pronóstico (kg)"
+                }
+              },
+              "queryRef": "Medidas.Pronóstico (kg)",
+              "nativeQueryRef": "Pronóstico (kg)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Límite inferior 95 % (kg)"
+                }
+              },
+              "queryRef": "Medidas.Límite inferior 95 % (kg)",
+              "nativeQueryRef": "Límite inferior 95 % (kg)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Límite superior 95 % (kg)"
+                }
+              },
+              "queryRef": "Medidas.Límite superior 95 % (kg)",
+              "nativeQueryRef": "Límite superior 95 % (kg)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Real Ene–Jun 2026 (kg)"
+                }
+              },
+              "queryRef": "Medidas.Real Ene–Jun 2026 (kg)",
+              "nativeQueryRef": "Real Ene–Jun 2026 (kg)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Diferencia real − estimado (kg)"
+                }
+              },
+              "queryRef": "Medidas.Diferencia real − estimado (kg)",
+              "nativeQueryRef": "Diferencia real − estimado (kg)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Diferencia (% del estimado)"
+                }
+              },
+              "queryRef": "Medidas.Diferencia (% del estimado)",
+              "nativeQueryRef": "Diferencia (% del estimado)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "MAE (kg)"
+                }
+              },
+              "queryRef": "Medidas.MAE (kg)",
+              "nativeQueryRef": "MAE (kg)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "MAPE (%)"
+                }
+              },
+              "queryRef": "Medidas.MAPE (%)",
+              "nativeQueryRef": "MAPE (%)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Dentro del intervalo"
+                }
+              },
+              "queryRef": "Medidas.Dentro del intervalo",
+              "nativeQueryRef": "Dentro del intervalo"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Medidas"
+                  }
+                },
+                "Property": "Pronóstico (kg)"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Tabla 4. Precisión del pronóstico por país (MAE y MAPE mensuales)'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#00545C'"
+                    }
+                  }
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "name": "Objetivo 05 - Turquesa",
+  "dataColors": [
+    "#00545C",
+    "#008080",
+    "#A0D2D2",
+    "#E2F2F2",
+    "#00363B",
+    "#4DB3B3",
+    "#C2E3E3",
+    "#BF9000",
+    "#7F6000",
+    "#A6A6A6",
+    "#7F7F7F",
+    "#D9D9D9"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#252423",
+  "tableAccent": "#00545C"
+}
