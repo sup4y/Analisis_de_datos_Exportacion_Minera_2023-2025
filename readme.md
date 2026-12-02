@@ -1,25 +1,37 @@
 # Proyecto Data Science: Análisis de las exportaciones de cobre hacia América del Norte
 
-- **Autor:** _Pendiente_
-- **Fecha:** _Pendiente_
+- **Autor:** Luis Angel Tufiño
 - **Fuente de datos:** ADEX Data Trade (fuente original: Aduanas – Perú)
 - **Período analizado:** 2023–2025
 
+
 ---
 
-## Resumen ejecutivo
+## Índice
 
-_Pendiente: 3 a 5 hallazgos clave con cifras (se redacta al finalizar el informe)._
+- [1. Introducción](#1-introducción)
+- [2. Objetivos](#2-objetivos)
+- [3. Datos y metodología](#3-datos-y-metodología)
+  - [3.1 Fuente de datos](#31-fuente-de-datos)
+  - [3.2 Variables utilizadas](#32-variables-utilizadas)
+  - [3.3 Limpieza y preparación](#33-limpieza-y-preparación)
+  - [3.4 Herramientas](#34-herramientas)
+  - [3.5 Definiciones](#35-definiciones)
+- [4. Desarrollo de objetivos](#4-desarrollo-de-objetivos)
+  - [Objetivo 01: Concentración por puerto](#objetivo-01-concentración-por-puerto)
+  - [Objetivo 02: Evolución del peso exportado por país de destino](#objetivo-02-evolución-del-peso-exportado-por-país-de-destino)
+  - [Objetivo 03: Estacionalidad y variaciones mensuales](#objetivo-03-estacionalidad-y-variaciones-mensuales)
+  - [Objetivo 04: Características logísticas de los embarques de mayor valor](#objetivo-04-características-logísticas-de-los-embarques-de-mayor-valor)
+  - [Objetivo 05: Estimación y comparación del peso exportado en el primer semestre de 2026](#objetivo-05-estimación-y-comparación-del-peso-exportado-en-el-primer-semestre-de-2026)
+- [5. Anexos](#5-anexos)
 
 ---
 
 ## 1. Introducción
 
-El cobre constituye uno de los principales motores de las exportaciones peruanas y desempeña un papel fundamental en la economía nacional. Según el Ministerio de Energía y Minas (MINEM), este mineral, junto con el oro, lidera las exportaciones del país y concentra una participación superior al 30 % del valor total de los envíos nacionales, reflejando su relevancia para el comercio exterior y el crecimiento económico del Perú.
+El cobre es uno de los recursos más importantes para las exportaciones del Perú, debido a su contribución al comercio internacional y al desarrollo económico del país. Su demanda en sectores como la construcción, la industria manufacturera, la electromovilidad y las energías renovables ha incrementado su relevancia en los mercados internacionales. En este contexto, la subpartida nacional 7407.10.00.00, que comprende barras y perfiles de cobre refinado, constituye un producto de interés para analizar las oportunidades comerciales del Perú, especialmente en los países de América del Norte.
 
-Dentro de este sector, la subpartida nacional 7407.10.00.00, correspondiente a barras y perfiles de cobre refinado, representa un producto de alto valor agregado utilizado como insumo estratégico en industrias como la construcción, la manufactura, la electromovilidad y las energías renovables. La creciente demanda de estos sectores ha fortalecido la importancia de los mercados de América del Norte, donde el cobre peruano forma parte de las cadenas internacionales de suministro.
-
-En este contexto, el presente proyecto desarrolla un análisis exploratorio de datos (EDA) sobre las exportaciones peruanas de la subpartida 7407.10.00.00 hacia América del Norte durante el período 2023–2025. Mediante técnicas de análisis de datos y visualización, se busca identificar tendencias, variaciones temporales, principales mercados de destino y patrones comerciales que permitan comprender el comportamiento de estas exportaciones y generar información útil para la toma de decisiones basada en datos.
+El presente proyecto tiene como objetivo realizar un análisis exploratorio de datos de las exportaciones peruanas de esta subpartida hacia América del Norte durante el período 2023–2025. Para ello, se utilizarán técnicas de análisis, procesamiento y visualización de datos que permitan identificar tendencias, fluctuaciones en los volúmenes o valores exportados, principales destinos comerciales y posibles patrones de comportamiento. De esta manera, se busca aplicar conocimientos de ingeniería de software y análisis de datos para transformar información comercial en resultados que faciliten la interpretación del mercado y respalden la toma de decisiones basada en datos.
 
 ---
 
@@ -47,7 +59,7 @@ Identificar qué características logísticas tienen en común los embarques de 
 
 ### Objetivo específico 05
 
-Estimar cuánto peso podría exportarse hacia cada país de América del Norte en los próximos meses, a partir del comportamiento observado durante el período 2023–2025, con el propósito de anticipar las necesidades de carga logística y prever los periodos de mayor demanda en las rutas comerciales.
+Estimar cuánto peso se exportaría hacia cada país de América del Norte durante el primer semestre de 2026 (enero a junio), a partir del comportamiento observado durante el período 2023–2025, y comparar esa estimación con lo que realmente se exportó en esos meses, con el propósito de evaluar qué tan confiable es anticipar las necesidades de carga logística y los periodos de mayor demanda en las rutas comerciales.
 
 ---
 
@@ -92,37 +104,47 @@ La información fue obtenida de la plataforma ADEX Data Trade, que consolida los
 
 ### 3.2 Variables utilizadas
 
-| # | Variable | Tipo | Descripción |
-|---:|---|---|---|
-| 1 | Año | Numérica (entero) | Año de embarque |
-| 2 | Mes | Numérica (entero) | Mes de embarque (1–12) |
-| 3 | Fecha de Embarque | Fecha (AAAAMMDD) | Fecha de embarque de la mercancía |
-| 4 | DUA | Texto / identificador | Número de la Declaración Única de Aduanas |
-| 5 | Aduana | Categórica | Aduana de salida (Marítima del Callao, Aérea del Callao) |
-| 6 | Región | Categórica | Región de origen de la exportación |
-| 7 | RUC | Texto / identificador | RUC de la empresa exportadora |
-| 8 | Razón Social | Categórica | Nombre de la empresa exportadora |
-| 9 | Continente | Categórica | Continente de destino |
-| 10 | País | Categórica | País de destino (Estados Unidos, México, Canadá) |
-| 11 | Agente de Aduana | Categórica | Agencia de aduanas que tramitó la DUA |
-| 12 | Empresa de Transporte | Categórica | Empresa naviera o de transporte |
-| 13 | Almacén | Categórica | Almacén o terminal de depósito temporal |
-| 14 | Puerto | Categórica | Puerto registrado en la DUA |
-| 15 | Vía de transporte | Categórica | Marítima o aérea |
-| 16 | Sector | Categórica | Sector económico |
-| 17 | Subsector | Categórica | Subsector económico |
-| 18 | Partida | Texto / código | Subpartida arancelaria (7407100000) |
-| 19 | Descripción Arancelaria | Texto | Descripción oficial de la partida |
-| 20 | Descripción Comercial | Texto | Descripción declarada por el exportador |
-| 21 | US$ FOB | Numérica (decimal) | Valor FOB en dólares |
-| 22 | Peso Bruto (Kg.) | Numérica (decimal) | Peso bruto en kilogramos |
-| 23 | Peso Neto (Kg.) | Numérica (decimal) | Peso neto en kilogramos |
-| 24 | Unidad de Medida | Categórica | Unidad de la variable Cantidad |
-| 25 | Cantidad | Numérica (decimal) | Cantidad declarada en la unidad de medida |
-| 26 | FOB US$ / P. Neto (kg.) | Numérica (decimal) | Precio unitario por kilogramo neto |
-| 27 | FOB US$ / Unidades | Numérica (decimal) | Precio unitario por unidad declarada |
+Las variables se clasificaron según su tipo estadístico:
 
-**Perfil de las variables categóricas:**
+- **Cualitativas:** expresan una cualidad o categoría. Son **nominales** si sus categorías no tienen orden (por ejemplo, País) y **ordinales** si lo tienen (por ejemplo, Mes).
+- **Cuantitativas:** expresan una cantidad medible. Son **discretas** si toman valores enteros o contables y **continuas** si pueden tomar cualquier valor dentro de un rango.
+- **Escala de medición:** **nominal** y **ordinal** para las cualitativas. Para las cuantitativas, **intervalo** si el cero es arbitrario (por ejemplo, el año) y **razón** si el cero significa ausencia, lo que permite comparar proporciones (por ejemplo, 0 kg = no se exportó nada).
+
+| # | Variable | Tipo | Clasificación | Escala de medición | Descripción |
+|---:|---|---|---|---|---|
+| 1 | Año | Cuantitativa | Discreta | Intervalo | Año de embarque |
+| 2 | Mes | Cualitativa | Ordinal | Ordinal | Mes de embarque (1–12) |
+| 3 | Fecha de Embarque | Cuantitativa | Discreta | Intervalo | Fecha de embarque de la mercancía (AAAAMMDD) |
+| 4 | DUA | Cualitativa | Nominal | Nominal | Número de la Declaración Única de Aduanas (identificador) |
+| 5 | Aduana | Cualitativa | Nominal (dicotómica) | Nominal | Aduana de salida (Marítima del Callao, Aérea del Callao) |
+| 6 | Región | Cualitativa | Nominal | Nominal | Región de origen de la exportación |
+| 7 | RUC | Cualitativa | Nominal | Nominal | RUC de la empresa exportadora (identificador) |
+| 8 | Razón Social | Cualitativa | Nominal | Nominal | Nombre de la empresa exportadora |
+| 9 | Continente | Cualitativa | Nominal | Nominal | Continente de destino |
+| 10 | País | Cualitativa | Nominal | Nominal | País de destino (Estados Unidos, México, Canadá) |
+| 11 | Agente de Aduana | Cualitativa | Nominal | Nominal | Agencia de aduanas que tramitó la DUA |
+| 12 | Empresa de Transporte | Cualitativa | Nominal | Nominal | Empresa naviera o de transporte |
+| 13 | Almacén | Cualitativa | Nominal | Nominal | Almacén o terminal de depósito temporal |
+| 14 | Puerto | Cualitativa | Nominal | Nominal | Puerto registrado en la DUA |
+| 15 | Vía de transporte | Cualitativa | Nominal (dicotómica) | Nominal | Marítima o aérea |
+| 16 | Sector | Cualitativa | Nominal | Nominal | Sector económico |
+| 17 | Subsector | Cualitativa | Nominal | Nominal | Subsector económico |
+| 18 | Partida | Cualitativa | Nominal | Nominal | Subpartida arancelaria (7407100000) |
+| 19 | Descripción Arancelaria | Cualitativa | Nominal | Nominal | Descripción oficial de la partida |
+| 20 | Descripción Comercial | Cualitativa | Nominal | Nominal | Descripción declarada por el exportador |
+| 21 | US$ FOB | Cuantitativa | Continua | Razón | Valor FOB en dólares |
+| 22 | Peso Bruto (Kg.) | Cuantitativa | Continua | Razón | Peso bruto en kilogramos |
+| 23 | Peso Neto (Kg.) | Cuantitativa | Continua | Razón | Peso neto en kilogramos |
+| 24 | Unidad de Medida | Cualitativa | Nominal | Nominal | Unidad de la variable Cantidad |
+| 25 | Cantidad | Cuantitativa | Continua | Razón | Cantidad declarada en la unidad de medida |
+| 26 | FOB US$ / P. Neto (kg.) | Cuantitativa | Continua | Razón | Precio unitario por kilogramo neto |
+| 27 | FOB US$ / Unidades | Cuantitativa | Continua | Razón | Precio unitario por unidad declarada |
+
+- **DUA, RUC y Partida** se escriben con números, pero son **cualitativas nominales**: funcionan como códigos de identificación y no tiene sentido sumarlos ni promediarlos.
+- **Año** y **Fecha de Embarque** son de **intervalo** porque su cero es arbitrario: el año 2024 no es "el doble" de ningún otro año, pero sí se pueden calcular diferencias, por ejemplo, 2025 − 2023 = 2 años.
+- **Mes** se trata como **ordinal**: sus categorías siguen un orden natural (enero, febrero, …), y en el Objetivo 03 se analiza como categoría estacional.
+
+**Perfil de las variables cualitativas:**
 
 | Variable | Valores distintos | Detalle |
 |---|---:|---|
@@ -265,7 +287,36 @@ Durante el período 2023–2025, los cinco principales puertos por valor FOB fue
 - **2025** volvió a concentrarse (81,41 %), pero con otra estructura: Miami lidera con casi la mitad del valor y Guayaquil reemplaza a Balboa como segundo puerto.
 - El liderazgo pasó de un esquema compartido entre Balboa y Miami(2023) a uno dominado por Miami (2025).
 
+**Validación en SQL Server:**
 
+La misma respuesta se obtuvo en la base de datos `ExportacionesCobre` (modelo en 3FN) con la función de tabla `dbo.fn_Top3Puertos(@Anio)`. Se ingresa el año y la función devuelve los tres puertos con mayor valor FOB, de mayor a menor, con el porcentaje que concentra cada uno. Los embarques sin puerto declarado no entran en el ranking, pero sí en el total del año, igual que en el Excel.
+
+Script: [Sql/03_objetivo01_pregunta3.sql](Sql/03_objetivo01_pregunta3.sql)
+
+![FuncionSQL](Imagenes/sql_objetivo01_pregunta3_funcion.png)
+
+![ConsultaSQL](Imagenes/sql_objetivo01_pregunta3_consulta.png)
+
+Resultado 2023:
+
+![ResultadoSQL2023](Imagenes/sql_objetivo01_pregunta3_2023.png)
+
+Resultado 2024:
+
+![ResultadoSQL2024](Imagenes/sql_objetivo01_pregunta3_2024.png)
+
+Resultado 2025:
+
+![ResultadoSQL2025](Imagenes/sql_objetivo01_pregunta3_2025.png)
+
+| Año | 1.° puerto | 2.° puerto | 3.° puerto | Concentración Top 3 |
+|---|---|---|---|---:|
+| 2023 | Balboa (40,44 %) | Miami (35,02 %) | Guayaquil (12,23 %) | 87,69 % |
+| 2024 | Miami (44,49 %) | Balboa (22,80 %) | Rodman (5,41 %) | 72,70 % |
+| 2025 | Miami (48,83 %) | Guayaquil (21,92 %) | Balboa (10,65 %) | 81,41 % |
+
+- Los puertos, el orden y los porcentajes obtenidos en SQL Server coinciden con las tablas dinámicas del Excel, lo que valida la carga de datos en la base normalizada.
+- En 2025, la suma de los porcentajes redondeados de SQL da 81,40 %; la diferencia de 0,01 puntos con el Excel (81,41 %) se debe solo al redondeo de cada puerto.
 
 #### Conclusión del Objetivo 01
 
@@ -275,8 +326,7 @@ La estructura cambió en el período. Miami se consolidó como puerto principal:
 
 Esta dependencia de pocos puertos, y en especial de Miami, implica un riesgo logístico: cualquier interrupción en ese puerto afectaría casi la mitad del valor exportado. Al mismo tiempo, la presencia de rutas alternativas como Guayaquil, Balboa y Manzanillo da cierta capacidad de redistribución. Además, el 10,72 % del valor FOB de 2024 sin puerto declarado muestra que se debe mejorar la calidad del registro de esta variable.
 
-### Objetivo 02: Evolución del
- peso exportado por país de destino
+### Objetivo 02: Evolución del peso exportado por país de destino
 
 #### Pregunta 01
 
@@ -301,6 +351,18 @@ Durante el período 2023–2025 se exportaron 23 313 716 kg (≈ 23 314 t) de ba
 - **México** fue el segundo destino y **Canadá** el tercero en todos los años.
 - El peso total exportado creció cada año: de 5 785 068 kg en 2023 a 9 712 540 kg en 2025.
 
+**Validación en SQL Server:**
+
+La misma respuesta se obtuvo en la base de datos `ExportacionesCobre` (modelo en 3FN) con dos consultas de agrupación: la primera suma el peso neto por país y año (`GROUP BY` país, año) y la segunda suma el peso total de cada año.
+
+Script: [Sql/04_objetivo02.sql](Sql/04_objetivo02.sql)
+
+![ConsultaSQL](Imagenes/sql_objetivo02_pregunta1_consulta.png)
+
+![ResultadoSQL](Imagenes/sql_objetivo02_pregunta1_resultado.png)
+
+- El peso de cada país y año y los totales anuales coinciden con la tabla dinámica del Excel. SQL muestra los decimales (por ejemplo, 7 319 765,319 kg para Estados Unidos en 2025), que en la tabla de arriba se redondearon a kilogramos enteros.
+
 #### Pregunta 02
 
 **¿Qué porcentaje del peso total exportado concentró cada país en cada año?**
@@ -321,6 +383,21 @@ Durante el período 2023–2025 se exportaron 23 313 716 kg (≈ 23 314 t) de ba
 - **México** casi cuadruplicó su participación: pasó de 4,57 % a 17,06 %. El mayor salto ocurrió entre 2023 y 2024.
 - **Canadá** aumentó su participación de forma sostenida, de 3,89 % a 7,58 %.
 - La demanda se volvió menos dependiente de un solo mercado. En 2023, 9 de cada 10 kilogramos iban a Estados Unidos; en 2025, 3 de cada 4.
+
+**Validación en SQL Server:**
+
+Se creó la función de tabla `dbo.fn_ParticipacionPeso(@Anio)`. Se ingresa el año y la función devuelve cada país con su peso neto y el porcentaje que representa del peso total de ese año, de mayor a menor.
+
+Script: [Sql/04_objetivo02.sql](Sql/04_objetivo02.sql)
+
+![FuncionSQL](Imagenes/sql_objetivo02_pregunta2_funcion.png)
+
+Resultados 2023, 2024 y 2025:
+
+![ResultadoSQL](Imagenes/sql_objetivo02_pregunta2_resultado.png)
+
+- Las participaciones obtenidas en SQL Server (91,54 % / 77,18 % / 75,36 % para Estados Unidos; 4,57 % / 16,87 % / 17,06 % para México; 3,89 % / 5,95 % / 7,58 % para Canadá) coinciden exactamente con las del Excel.
+- El orden de los países es el mismo en los tres años: Estados Unidos, México y Canadá.
 
 #### Pregunta 03
 
@@ -347,6 +424,32 @@ Durante el período 2023–2025 se exportaron 23 313 716 kg (≈ 23 314 t) de ba
 - **Estados Unidos** creció a un ritmo menor (+38,2 %), pero en volumen fue el país que más kilogramos sumó: 2 024 027 kg más en 2025 que en 2023.
 - Mes a mes, el envío hacia Estados Unidos fue variable: osciló entre 231 665 kg (noviembre de 2023) y 923 168 kg (diciembre de 2025). Los envíos a México y Canadá fueron más pequeños e irregulares. Hubo meses sin envíos, como mayo y agosto de 2023 para México, y octubre de 2023 y diciembre de 2024 para Canadá.
 - Los dos únicos meses que superaron los 1 000 000 kg en total fueron julio de 2025 (1 072 303 kg) y diciembre de 2025 (1 048 947 kg).
+
+**Validación en SQL Server:**
+
+Se creó la función de tabla `dbo.fn_VariacionPeso(@AnioInicio, @AnioFin)`. Se ingresan dos años y la función calcula el peso de cada país en cada uno de ellos, la variación en kilogramos y la variación porcentual, ordenando los países de mayor a menor crecimiento.
+
+Script: [Sql/04_objetivo02.sql](Sql/04_objetivo02.sql)
+
+![FuncionSQL1](Imagenes/sql_objetivo02_pregunta3_funcion1.png)
+
+![FuncionSQL2](Imagenes/sql_objetivo02_pregunta3_funcion2.png)
+
+![ConsultaSQL](Imagenes/sql_objetivo02_pregunta3_consulta.png)
+
+Resultados 2023–2024, 2024–2025 y 2023–2025:
+
+![ResultadoSQL](Imagenes/sql_objetivo02_pregunta3_resultado.png)
+
+| Período | 1.° (mayor crecimiento) | 2.° | 3.° |
+|---|---|---|---|
+| 2023–2024 | México (+399,1 %) | Canadá (+106,6 %) | Estados Unidos (+13,9 %) |
+| 2024–2025 | Canadá (+58,3 %) | México (+25,7 %) | Estados Unidos (+21,3 %) |
+| 2023–2025 | México (+527,2 %) | Canadá (+226,9 %) | Estados Unidos (+38,2 %) |
+
+- Las variaciones porcentuales coinciden con las del Excel en los tres períodos.
+- El ranking muestra un dato que la tabla general no deja ver a simple vista: entre 2024 y 2025 el país que más creció fue **Canadá**, no México.
+- En kilogramos, Estados Unidos sumó la mayor cantidad entre 2023 y 2025 (2 024 027,319 kg), aunque fue el de menor crecimiento porcentual. Solo entre 2023 y 2024 México lo superó en kilogramos (1 054 211,240 kg frente a 736 868 kg).
 
 #### Conclusión del Objetivo 02
 
@@ -379,6 +482,20 @@ Estos resultados indican una diversificación progresiva de los mercados de dest
 - **2023** fue el año más irregular: su mes más alto (mayo) fue 2,33 veces el más bajo (noviembre). En 2025 esa diferencia se redujo a 1,69 veces, lo que indica un flujo más estable.
 - **Noviembre** estuvo por debajo del promedio mensual en los tres años, y **octubre** en dos de ellos (2023 y 2025). En cambio, diciembre de 2025 registró un pico de 1 048 947 kg.
 
+**Validación en SQL Server:**
+
+La misma respuesta se obtuvo en la base de datos `ExportacionesCobre` (modelo en 3FN) con la función de tabla `dbo.fn_ResumenPesoMensual(@Anio)`. Se ingresa el año y la función calcula el peso de cada mes, el promedio mensual, el mes con mayor y con menor peso, y cuántas veces el máximo supera al mínimo.
+
+Script: [Sql/05_objetivo03.sql](Sql/05_objetivo03.sql)
+
+![FuncionSQL](Imagenes/sql_objetivo03_pregunta1_funcion.png)
+
+Resultados 2023, 2024 y 2025:
+
+![ResultadoSQL](Imagenes/sql_objetivo03_pregunta1_resultado.png)
+
+- El promedio mensual, los meses más alto y más bajo y la relación máximo ÷ mínimo (2,33, 1,97 y 1,69 veces) coinciden con la tabla dinámica del Excel en los tres años.
+
 #### Pregunta 02
 
 **¿Qué meses presentan picos y valles de exportación de forma recurrente?**
@@ -403,6 +520,40 @@ Para comparar los años sin el efecto del crecimiento, se usó la **participaci�
 - **Octubre** es el segundo valle (índice 82,6), aunque en 2024 tuvo un comportamiento normal (8,6 %).
 - **Por trimestre**, el T2 (abril–junio) es el de mayor actividad (índice promedio 108,2) y el T4 (octubre–diciembre) el de menor actividad (84,3).
 - **Diciembre** muestra una participación creciente (5,9 %, 7,7 % y 10,8 %). Por ahora no es un patrón estacional estable, pero conviene seguirlo.
+
+**Validación en SQL Server:**
+
+Se crearon dos funciones de tabla. `dbo.fn_ParticipacionPesoMensual(@AnioInicio, @AnioFin)` calcula la participación de cada mes en el peso de su año. `dbo.fn_IndiceEstacional(@AnioInicio, @AnioFin)` promedia esas participaciones, las convierte en índice estacional (× 12) y ordena los meses de mayor a menor con su clasificación (pico ≥ 110, valle ≤ 90). Con el resultado de esta última se calculó el índice promedio por trimestre.
+
+Script: [Sql/05_objetivo03.sql](Sql/05_objetivo03.sql)
+
+![FuncionSQL1](Imagenes/sql_objetivo03_pregunta2_funcion1.png)
+
+![ConsultaSQL1](Imagenes/sql_objetivo03_pregunta2_consulta1.png)
+
+![ResultadoSQL1](Imagenes/sql_objetivo03_pregunta2_resultado1.png)
+
+![FuncionSQL2](Imagenes/sql_objetivo03_pregunta2_funcion2.png)
+
+Índice estacional por mes:
+
+![ResultadoSQL2](Imagenes/sql_objetivo03_pregunta2_resultado2.png)
+
+Índice promedio por trimestre:
+
+![ConsultaSQL2](Imagenes/sql_objetivo03_pregunta2_consulta2.png)
+
+![ResultadoSQL3](Imagenes/sql_objetivo03_pregunta2_resultado3.png)
+
+| Trimestre | Índice promedio |
+|---|---:|
+| **T2** (abril–junio) | **108,2** |
+| T1 (enero–marzo) | 104,2 |
+| T3 (julio–septiembre) | 103,4 |
+| **T4** (octubre–diciembre) | **84,3** |
+
+- El índice estacional y la clasificación de los 12 meses coinciden con el Excel: julio, mayo, enero y abril son picos; octubre y noviembre, valles.
+- Por trimestre, SQL confirma que el T2 es el de mayor actividad y el T4 el de menor. Los trimestres T1 y T3 quedan cerca del promedio.
 
 #### Pregunta 03
 
@@ -593,67 +744,167 @@ Los algoritmos de machine learning confirmaron este patrón. Las reglas de asoci
 
 Sin embargo, el árbol de decisión tuvo un poder de predicción moderado, por lo que las características logísticas se asocian al valor del embarque pero no lo explican por completo. El valor depende principalmente del tamaño del envío. Para la cadena de suministro, la ruta Citikold → Miami a través de DP World Callao o Maersk Logistics es el canal logístico más relevante para los envíos de mayor valor, y su continuidad debe priorizarse en la planificación de las exportaciones.
 
-## 5. Modelos predictivos
 
-### Objetivo 05: Pronóstico de peso neto por país de destino
+### Objetivo 05: Estimación y comparación del peso exportado en el primer semestre de 2026
 
-#### Variable objetivo y horizonte de pronóstico
+Para este objetivo se usaron también los datos de **enero a junio de 2026** (426 registros, hoja *Exportaciones 2026*). Estos datos **no se usan para entrenar el modelo**: solo sirven para comparar lo estimado con lo que realmente se exportó.
 
-_Pendiente_
+#### Pregunta 01
 
-#### Variables utilizadas
+**¿Cuánto peso se exportó realmente hacia cada país durante el primer semestre de 2026 y cómo se compara con el mismo semestre de 2025?**
 
-_Pendiente_
+![TablaDinamica](Imagenes/tablaDinamica_objetivo05_pregunta1_2026.png)
 
-#### División de datos (entrenamiento / prueba)
+![GraficoDinamico](Imagenes/graficoDinamico_objetivo05_pregunta1_2026.png)
 
-_Pendiente_
+![TablaDinamica](Imagenes/tablaDinamica_objetivo05_pregunta1_2025.png)
 
-#### Modelos evaluados
+![GraficoDinamico](Imagenes/graficoDinamico_objetivo05_pregunta1_2025.png)
 
-_Pendiente_
+![TablaVariacion](Imagenes/tabla_objetivo05_pregunta1_variacion.png)
 
-#### Métricas (MAE, RMSE)
+**Respuesta:**
 
-_Pendiente_
+| País | Ene–Jun 2025 | Ene–Jun 2026 | Variación (kg) | Variación (%) |
+|---|---:|---:|---:|---:|
+| Estados Unidos | 3 594 510 kg | 4 450 055 kg | +855 545 kg | **+23,8 %** |
+| México | 851 374 kg | 613 047 kg | −238 327 kg | **−28,0 %** |
+| Canadá | 464 939 kg | 323 857 kg | −141 082 kg | **−30,3 %** |
+| **Total** | **4 910 822 kg** | **5 386 959 kg** | **+476 137 kg** | **+9,7 %** |
 
-#### Pronóstico por país
+- En el primer semestre de 2026 se exportaron **5 386 959 kg**, un 9,7 % más que en el mismo semestre de 2025.
+- Todo el crecimiento vino de **Estados Unidos** (+23,8 %). Su participación en el semestre subió de 73,2 % en 2025 a 82,6 % en 2026.
+- **México** (−28,0 %) y **Canadá** (−30,3 %) cayeron. Esto rompe la tendencia de 2023–2025, cuando ambos países eran los mercados de mayor crecimiento (Objetivo 02).
+- Por mes, **junio de 2026** fue el mes con mayor peso (1 124 030 kg) y **enero** el de menor peso (572 976 kg). Estados Unidos tuvo un enero bajo (418 581 kg), pero de febrero a junio se mantuvo entre 621 060 kg y 915 728 kg.
 
-_Pendiente_
+**Power BI:** la página *P01 Real 2026 vs. 2025* de [PowerBI/Objetivo05.pbip](PowerBI/Objetivo05.pbip) presenta los mismos resultados, conectada a la base de datos de SQL Server.
 
-#### Interpretación
+#### Pregunta 02
 
-_Pendiente_
+**¿Cuánto peso se estimaba exportar hacia cada país entre enero y junio de 2026, según el comportamiento observado en 2023–2025?**
 
-#### Limitaciones del modelo
+Esta pregunta se resolvió en Python (`Pytthon/objetivo05.ipynb`) con un algoritmo de machine learning supervisado:
 
-_Pendiente_
+| Elemento | Detalle |
+|---|---|
+| **Algoritmo** | Regresión lineal múltiple con estacionalidad |
+| **Tipo de aprendizaje** | Supervisado (regresión) |
+| **Método de estimación** | Mínimos cuadrados ordinarios: β = (XᵀX)⁻¹Xᵀy |
+| **Datos de entrenamiento** | Enero 2023 – diciembre 2025 (36 meses por país) |
+| **Horizonte** | Enero – junio 2026 (6 meses por país) |
+| **Librerías** | `numpy` (cálculo matricial a mano) y `statsmodels` (indicadores e intervalos de predicción) |
+
+Se ajustó un modelo por país:
+
+**Peso del mes = β₀ + β₁ · t + γ₂ · Feb + γ₃ · Mar + … + γ₁₂ · Dic**
+
+- **t** (1 a 36) es la **tendencia**: los kilogramos que se ganan o se pierden cada mes.
+- **Feb … Dic** son variables ficticias (1 si el mes corresponde, 0 si no) que captan la **estacionalidad**. Enero es el mes de referencia y no lleva variable propia; si se incluyeran los 12 meses, la matriz XᵀX no tendría inversa.
+- Los coeficientes calculados a mano con NumPy coinciden con los de `statsmodels`.
+
+![GraficoPronostico](Imagenes/graficoPronostico_objetivo05_pregunta2.png)
+
+**Respuesta:**
+
+**Indicadores de cada modelo**
+
+| País | R² | R² ajustado | Tendencia (β₁) | p-valor de la tendencia | Error estándar |
+|---|---:|---:|---:|---:|---:|
+| Estados Unidos | 0,573 | 0,350 | +7 028 kg por mes | 0,001 | 114 170 kg |
+| México | 0,708 | 0,556 | +4 835 kg por mes | < 0,001 | 42 588 kg |
+| Canadá | 0,663 | 0,487 | +1 774 kg por mes | < 0,001 | 24 434 kg |
+
+**Peso estimado por mes, enero–junio 2026**
+
+| Mes | Estados Unidos | México | Canadá |
+|---|---:|---:|---:|
+| Enero | 750 716 kg | 199 086 kg | 101 731 kg |
+| Febrero | 670 789 kg | 192 580 kg | 94 972 kg |
+| Marzo | 667 793 kg | 190 756 kg | 96 062 kg |
+| Abril | 721 429 kg | 275 503 kg | 74 052 kg |
+| Mayo | 785 139 kg | 185 449 kg | 111 472 kg |
+| Junio | 621 101 kg | 205 586 kg | 110 489 kg |
+
+**Estimación del semestre**
+
+| País | Estimado Ene–Jun 2026 | Intervalo de predicción 95 % | Real Ene–Jun 2025 | Variación estimada vs. 2025 |
+|---|---:|---:|---:|---:|
+| Estados Unidos | 4 216 966 kg | 2 481 409 – 5 952 524 kg | 3 594 510 kg | +17,3 % |
+| México | 1 248 960 kg | 601 559 – 1 896 362 kg | 851 374 kg | **+46,7 %** |
+| Canadá | 588 778 kg | 217 342 – 960 214 kg | 464 939 kg | +26,6 % |
+| **Total** | **6 054 704 kg** | | **4 910 822 kg** | **+23,3 %** |
+
+- Los tres modelos son significativos (p-valor del modelo < 0,05) y los tres tienen una **tendencia positiva** significativa: Estados Unidos gana 7 028 kg por mes, México 4 835 kg y Canadá 1 774 kg.
+- Con lo observado en 2023–2025, se esperaba que el semestre creciera un **23,3 %** frente a 2025, hasta 6 054 704 kg. **México** sería el país de mayor crecimiento (+46,7 %), lo que continúa el comportamiento del Objetivo 02.
+- El R² está entre 0,57 y 0,71: el modelo explica entre el 57 % y el 71 % de la variación mensual. El resto es variación irregular, por eso los intervalos son amplios (± 289 260 kg por mes en Estados Unidos).
+- El modelo repite el patrón de cada mes. Por ejemplo, estima un pico en **abril para México** (275 503 kg) porque abril de 2025 fue su mejor mes (239 458 kg).
+- **Limitaciones:** el modelo solo tiene 36 meses de historia, supone que la tendencia lineal continúa y no puede anticipar cambios externos de la demanda. Además, el margen del intervalo es igual en todos los meses estimados.
+
+**Validación con Excel:** el peso real de enero a junio de 2025 calculado en Python (Estados Unidos 3 594 510 kg, México 851 374 kg y Canadá 464 939 kg) coincide con la Tabla 2 de la hoja *Objetivo-05*.
+
+**Power BI:** la página *P02 Estimación 2026* de [PowerBI/Objetivo05.pbip](PowerBI/Objetivo05.pbip) reproduce el mismo modelo con medidas DAX. Con tendencia y variables ficticias de mes, la regresión se reduce a una fórmula exacta: **estimado del mes = promedio de ese mes en 2023–2025 + 24 × tendencia**, con tendencia = (peso 2025 − peso 2023) ÷ 288.
+
+#### Pregunta 03
+
+**¿Qué tan cerca estuvo la estimación del peso realmente exportado en el primer semestre de 2026?**
+
+Esta pregunta se resolvió en SQL Server, en la base de datos `ExportacionesCobre` (modelo en 3FN). El estimado se calculó dentro de SQL con la fórmula exacta de la regresión de la Pregunta 02. Con tendencia y variables ficticias de mes, la regresión se reduce a:
+
+- **Tendencia** = (peso 2025 − peso 2023) ÷ 288. La diferencia 2025 − 2023 se tomó de la función `dbo.fn_VariacionPeso(2023, 2025)` del Objetivo 02.
+- **Estimado del mes** = promedio de ese mes en 2023–2025 + 24 × tendencia.
+
+Se crearon dos funciones de tabla. `dbo.fn_ComparacionMensual2026()` compara el estimado y el real de cada país y mes. `dbo.fn_ComparacionSemestre2026()` resume el semestre por país, del pronóstico más preciso al menos preciso, con el error absoluto medio mensual (**MAE**) y el error porcentual medio mensual (**MAPE**).
+
+Script: [Sql/06_objetivo05.sql](Sql/06_objetivo05.sql)
+
+![FuncionSQL1](Imagenes/sql_objetivo05_pregunta3_funcion1.png)
+
+![FuncionSQL2](Imagenes/sql_objetivo05_pregunta3_funcion2.png)
+
+![FuncionSQL3](Imagenes/sql_objetivo05_pregunta3_funcion3.png)
+
+![ConsultaSQL1](Imagenes/sql_objetivo05_pregunta3_consulta1.png)
+
+Comparación por país y mes:
+
+![ResultadoSQL1](Imagenes/sql_objetivo05_pregunta3_resultado1.png)
+
+Resumen del semestre por país:
+
+![ResultadoSQL2](Imagenes/sql_objetivo05_pregunta3_resultado2.png)
+
+Total de América del Norte:
+
+![ConsultaSQL2](Imagenes/sql_objetivo05_pregunta3_consulta2.png)
+
+![ResultadoSQL3](Imagenes/sql_objetivo05_pregunta3_resultado3.png)
+
+**Respuesta:**
+
+| Posición | País | Estimado Ene–Jun 2026 | Real Ene–Jun 2026 | Diferencia | MAE mensual | MAPE mensual | Meses dentro del intervalo 95 % |
+|---:|---|---:|---:|---:|---:|---:|---:|
+| 1 | Estados Unidos | 4 216 966 kg | 4 450 055 kg | **+5,5 %** | 197 305 kg | 30,1 % | 4 de 6 |
+| 2 | Canadá | 588 778 kg | 323 857 kg | **−45,0 %** | 44 153 kg | 121,8 % | 4 de 6 |
+| 3 | México | 1 248 960 kg | 613 047 kg | **−50,9 %** | 105 986 kg | 132,4 % | 3 de 6 |
+| | **Total** | **6 054 704 kg** | **5 386 959 kg** | **−11,0 %** | | | **11 de 18** |
+
+- El estimado de SQL coincide con el de Python (Pregunta 02). Las diferencias son menores a 1 kg y se deben al redondeo a 3 decimales.
+- **Estados Unidos** fue el país mejor estimado: en el semestre exportó 233 089 kg más de lo previsto (+5,5 %). Mes a mes el error fue mayor (MAE de 197 305 kg): el modelo sobrestimó enero (−44,2 %) y subestimó febrero, marzo y junio (+28,8 %, +33,0 % y +47,4 %). Los errores se compensaron en el total.
+- En **México** (−50,9 %) y **Canadá** (−45,0 %) el modelo sobrestimó en los 6 meses: los 12 valores reales quedaron por debajo del estimado. El modelo esperaba que siguieran creciendo, como en 2023–2025, pero en 2026 ambos países cayeron (Pregunta 01).
+- Con el intervalo de predicción del 95 % de la Pregunta 02, **11 de los 18 meses** (61 %) quedaron dentro del rango esperado. Los meses que salieron del rango fueron enero y junio en Estados Unidos, febrero, marzo y abril en México, y marzo y junio en Canadá.
+- En total, se estimaron 6 054 704 kg y se exportaron 5 386 959 kg: el pronóstico para América del Norte fue un **11,0 % mayor** que lo real.
+
+#### Conclusión del Objetivo 05
+
+En el primer semestre de 2026 se exportaron 5 386 959 kg de barras y perfiles de cobre refinado hacia América del Norte, un 9,7 % más que en el mismo semestre de 2025. El crecimiento se explica solo por Estados Unidos, que aumentó 23,8 % y llegó al 82,6 % del peso exportado, mientras que México y Canadá cayeron 28,0 % y 30,3 %. Esto interrumpe la diversificación de mercados observada en 2023–2025.
+
+La regresión lineal múltiple con estacionalidad, entrenada con los 36 meses de 2023–2025, estimó 6 054 704 kg para el semestre, un 11,0 % más de lo que realmente se exportó. Para Estados Unidos, el principal mercado, la estimación fue cercana al valor real (+5,5 % de diferencia), aunque con errores mensuales importantes que se compensaron en el total. Para México y Canadá el modelo sobrestimó en todos los meses (−50,9 % y −45,0 %), porque proyectó la tendencia de crecimiento de 2023–2025 y no podía anticipar la caída de 2026.
+
+Estos resultados muestran que el modelo es útil para anticipar el volumen total y la carga del mercado principal, pero no para los mercados pequeños, que son más irregulares y sensibles a cambios de la demanda. Para la planificación logística conviene usar el estimado como referencia junto con su intervalo de predicción, y actualizar el modelo con los datos nuevos de cada semestre para corregir la tendencia cuando el comportamiento de un mercado cambia.
 
 ---
 
-## 6. Conclusiones
-
-1. **Objetivo 01:** _Pendiente_
-2. **Objetivo 02:** _Pendiente_
-3. **Objetivo 03:** _Pendiente_
-4. **Objetivo 04:** _Pendiente_
-5. **Objetivo 05:** _Pendiente_
-
----
-
-## 7. Recomendaciones
-
-_Pendiente_
-
----
-
-## 8. Limitaciones y trabajo futuro
-
-_Pendiente_
-
----
-
-## 9. Anexos
+## 5. Anexos
 
 ### Anexo A: Tablas completas
 
