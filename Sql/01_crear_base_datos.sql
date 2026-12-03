@@ -3,13 +3,6 @@
    Exportaciones de cobre (partida 7407100000) a América del Norte, 2023–2026
    Fuente: ADEX Data Trade – Aduanas Perú
 
-   Orden de trabajo:
-     1. Ejecutar este script (crea la base y las 18 tablas con PK y UK).
-     2. Importar las 18 hojas del Excel Normalizado.xls en sus tablas.
-     3. Ejecutar 02_claves_foraneas.sql (crea las FK y valida la carga).
-
-   Las claves foráneas se crean DESPUÉS de importar para que el asistente
-   de importación no falle por el orden en que carga las tablas.
    ===================================================================== */
 
 CREATE DATABASE ExportacionesCobre;
