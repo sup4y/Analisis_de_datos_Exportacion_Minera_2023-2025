@@ -82,8 +82,15 @@ table Medidas
 		lineageTag: 91eed0b3-d701-4c4b-be79-a281c748a3ff
 
 	measure 'Margen 95 % (kg)' =
-			-- t(0,975; 23) × s × √1,5  (√(1 + x₀ᵀ(XᵀX)⁻¹x₀) = √1,5 en todos los meses pronosticados)
-			T.INV.2T ( 0.05, 23 ) * [Error estándar del modelo (kg)] * SQRT ( 1.5 )
+			-- Margen del intervalo de predicción para la suma de los k meses pronosticados del contexto:
+			-- t(0,975; 23) × √( (1,5·k + k·(k − 1) ÷ 6) × Σ s² )
+			--   · Un mes de un país (k = 1): t × s × √1,5
+			--   · Semestre de un país (k = 6): t × s × √14 (no es la suma de los márgenes mensuales)
+			--   · Varios países: se suman las varianzas (s²) de sus modelos
+			VAR k = COUNTROWS ( FILTER ( VALUES ( Tiempo[Mes] ), Tiempo[Mes] <= 6 ) )
+			VAR SumaVarianzas = SUMX ( VALUES ( Pais[Pais] ), [Error estándar del modelo (kg)] ^ 2 )
+			RETURN
+			    IF ( k > 0, T.INV.2T ( 0.05, 23 ) * SQRT ( ( 1.5 * k + k * ( k - 1 ) / 6 ) * SumaVarianzas ) )
 		formatString: #,0
 		isHidden
 		displayFolder: P02 Modelo
@@ -101,23 +108,17 @@ table Medidas
 		lineageTag: 9d233ce6-c3f0-4739-b4d6-fe573ed9b51a
 
 	measure 'Límite inferior 95 % (kg)' =
-			SUMX (
-			    CROSSJOIN ( VALUES ( Pais[Pais] ), FILTER ( VALUES ( Tiempo[Mes] ), Tiempo[Mes] <= 6 ) ),
-			    VAR Base = [Pronóstico base (kg)]
-			    RETURN
-			        IF ( NOT ISBLANK ( Base ), MAX ( Base - [Margen 95 % (kg)], 0 ) )
-			)
+			VAR Pronostico = [Pronóstico (kg)]
+			RETURN
+			    IF ( NOT ISBLANK ( Pronostico ), MAX ( Pronostico - [Margen 95 % (kg)], 0 ) )
 		formatString: #,0
 		displayFolder: P02 Modelo
 		lineageTag: 3c608963-203d-4080-ba4b-3a9bfd3444fa
 
 	measure 'Límite superior 95 % (kg)' =
-			SUMX (
-			    CROSSJOIN ( VALUES ( Pais[Pais] ), FILTER ( VALUES ( Tiempo[Mes] ), Tiempo[Mes] <= 6 ) ),
-			    VAR Base = [Pronóstico base (kg)]
-			    RETURN
-			        IF ( NOT ISBLANK ( Base ), Base + [Margen 95 % (kg)] )
-			)
+			VAR Pronostico = [Pronóstico (kg)]
+			RETURN
+			    IF ( NOT ISBLANK ( Pronostico ), Pronostico + [Margen 95 % (kg)] )
 		formatString: #,0
 		displayFolder: P02 Modelo
 		lineageTag: 4303ad98-2b91-40df-977b-b3b4a8d58046
