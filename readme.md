@@ -572,7 +572,7 @@ Script: [Sql/05_objetivo03.sql](Sql/05_objetivo03.sql)
 La regularidad se evaluó con dos medidas:
 
 1. **Coeficiente de variación (CV)** de la participación mensual entre 2023, 2024 y 2025. Mide si el mes pesa lo mismo cada año.
-2. **Rango intercuartílico (RIC)** del peso por registro, que se ve en los diagramas de cajas. Mide si los embarques del mes son de tamaño parecido.
+2. **Rango intercuartílico (RIC)** del peso por registro, que se ve en los diagramas de cajas. Mide si los registros del mes son de tamaño parecido.
 
 | Regularidad (CV) | Meses |
 |---|---|
@@ -588,19 +588,19 @@ La regularidad se evaluó con dos medidas:
 | Diciembre | 10 331 kg | 6 156 kg | 14 |
 | Junio (mayor RIC) | 10 514 kg | 6 680 kg | 3 |
 
-- **Febrero** es el mes más regular. Tiene la participación más estable entre años (CV 4,2 %) y embarques de tamaño homogéneo (RIC 7 518 kg, el segundo más bajo).
-- **Julio** combina regularidad media (CV 14,9 %) con embarques homogéneos (RIC 7 598 kg) y el mayor número de registros (350). Es un pico de demanda predecible.
+- **Febrero** es el mes más regular. Tiene la participación más estable entre años (CV 4,2 %) y registros de tamaño homogéneo (RIC 7 518 kg, el segundo más bajo).
+- **Julio** combina regularidad media (CV 14,9 %) con registros de tamaño homogéneo (RIC 7 598 kg) y el mayor número de registros (350). Es un pico de demanda predecible.
 - **Diciembre** es el mes menos regular: tiene el mayor CV (30,6 %), uno de los RIC más altos (10 331 kg) y la mayor cantidad de atípicos (14).
-- **Septiembre** y **octubre** también tienen regularidad baja entre años. Octubre, sin embargo, tiene embarques de tamaño homogéneo (el menor RIC). Su irregularidad está en la cantidad total exportada, no en el tamaño de cada envío.
+- **Septiembre** y **octubre** también tienen regularidad baja entre años. Octubre, sin embargo, tiene registros de tamaño homogéneo (el menor RIC). Su irregularidad está en la cantidad total exportada, no en el tamaño de cada registro.
 - **Por trimestre**, las cajas son muy parecidas (RIC entre 8 411 kg y 9 545 kg). El **T1** (enero–marzo) es el más homogéneo y el **T2** (abril–junio) el más disperso. El **T4** concentra la mayor cantidad de atípicos (22).
-- En todos los meses, la mediana del peso por registro se mantiene entre 4 301 kg y 6 680 kg. El tamaño típico de un embarque no cambia mucho a lo largo del año: lo que varía es la cantidad de embarques y su volumen total.
+- En todos los meses, la mediana del peso por registro se mantiene entre 4 301 kg y 6 680 kg. El tamaño típico de un registro no cambia mucho a lo largo del año: lo que varía es la cantidad de registros y, con ella, el volumen total.
 
 
 #### Conclusión del Objetivo 03
 
 Las exportaciones de barras y perfiles de cobre refinado hacia América del Norte presentan variaciones mensuales importantes y un patrón estacional moderado. Julio, mayo, enero y abril son picos recurrentes de demanda, con julio como el mes de mayor actividad (índice estacional 124,1). Octubre y noviembre son los valles del año, con noviembre como el mes de menor actividad (índice 72,8). El segundo trimestre concentra la mayor actividad y el cuarto trimestre la menor.
 
-En cuanto a la regularidad, febrero es el mes más estable y predecible, tanto por su participación anual como por el tamaño de sus embarques. Diciembre, septiembre y octubre son los meses menos regulares. Diciembre destaca por su alta variabilidad y por concentrar la mayor cantidad de embarques atípicos. El tamaño típico de cada embarque se mantiene estable durante el año (mediana entre 4 301 kg y 6 680 kg), por lo que las variaciones mensuales responden principalmente al número de embarques y no a su tamaño.
+En cuanto a la regularidad, febrero es el mes más estable y predecible, tanto por su participación anual como por el tamaño de sus registros. Diciembre, septiembre y octubre son los meses menos regulares. Diciembre destaca por su alta variabilidad y por concentrar la mayor cantidad de registros atípicos. El tamaño típico de cada registro se mantiene estable durante el año (mediana entre 4 301 kg y 6 680 kg), por lo que las variaciones mensuales responden principalmente al número de registros y no a su tamaño.
 
 Para la cadena de suministro, estos resultados permiten anticipar los meses de mayor demanda (especialmente julio y el segundo trimestre) y planificar la capacidad logística en consecuencia, así como prever una menor actividad en el último trimestre. El aumento de diciembre en 2025 y la variabilidad de los meses irregulares deben monitorearse en los próximos periodos.
 
@@ -639,13 +639,13 @@ En las tablas, cada columna (Mayor valor y Resto) suma 100 %. Una característic
 
 | Característica | Mayor valor | Resto | Diferencia |
 |---|---:|---:|---:|
-| **Transporte:** Citikold del Perú | 55,8 % | 33,7 % | **+22,1 pp** |
+| **Transporte:** Citikold del Perú | 55,8 % | 33,7 % | **+22,0 pp** |
 | Transporte: Maersk Line Perú | 21,6 % | 31,4 % | −9,8 pp |
 | Transporte: Mediterranean Shipping Company | 5,4 % | 10,5 % | −5,1 pp |
-| Transporte: Cosmos Agencia Marítima | 3,3 % | 1,8 % | +1,5 pp |
+| Transporte: Cosmos Agencia Marítima | 3,3 % | 1,8 % | +1,6 pp |
 | **Almacén:** DP World Callao | 32,7 % | 22,6 % | **+10,1 pp** |
 | **Almacén:** Maersk Logistics & Services | 48,7 % | 41,2 % | **+7,5 pp** |
-| Almacén: APM Terminals Callao | 10,2 % | 19,3 % | −9,1 pp |
+| Almacén: APM Terminals Callao | 10,2 % | 19,3 % | −9,0 pp |
 | Almacén: Tecnofil (almacén propio) | 0,9 % | 4,6 % | −3,7 pp |
 
 - **Citikold del Perú** es la empresa de transporte más asociada a los envíos de mayor valor: participa en más de la mitad de ellos (55,8 %), frente a un tercio del resto (33,7 %).
@@ -672,8 +672,8 @@ En las tablas, cada columna (Mayor valor y Resto) suma 100 %. Una característic
 |---|---:|---:|---:|
 | **Puerto:** Miami | 55,4 % | 34,9 % | **+20,5 pp** |
 | Puerto: Balboa | 16,7 % | 26,4 % | −9,7 pp |
-| Puerto: Guayaquil | 12,3 % | 13,1 % | −0,8 pp |
-| Puerto: Manzanillo | 3,7 % | 9,2 % | −5,5 pp |
+| Puerto: Guayaquil | 12,3 % | 13,1 % | −0,9 pp |
+| Puerto: Manzanillo | 3,7 % | 9,2 % | −5,4 pp |
 | Puerto: No declarado | 2,8 % | 5,6 % | −2,8 pp |
 | Aduana: Marítima del Callao | 100,0 % | 98,2 % | +1,8 pp |
 | Aduana: Aérea del Callao | 0,0 % | 1,8 % | −1,8 pp |
@@ -829,14 +829,15 @@ Se ajustó un modelo por país:
 
 | País | Estimado Ene–Jun 2026 | Intervalo de predicción 95 % | Real Ene–Jun 2025 | Variación estimada vs. 2025 |
 |---|---:|---:|---:|---:|
-| Estados Unidos | 4 216 966 kg | 2 481 409 – 5 952 524 kg | 3 594 510 kg | +17,3 % |
-| México | 1 248 960 kg | 601 559 – 1 896 362 kg | 851 374 kg | **+46,7 %** |
-| Canadá | 588 778 kg | 217 342 – 960 214 kg | 464 939 kg | +26,6 % |
-| **Total** | **6 054 704 kg** | | **4 910 822 kg** | **+23,3 %** |
+| Estados Unidos | 4 216 966 kg | 3 333 264 – 5 100 669 kg | 3 594 510 kg | +17,3 % |
+| México | 1 248 960 kg | 919 319 – 1 578 601 kg | 851 374 kg | **+46,7 %** |
+| Canadá | 588 778 kg | 399 652 – 777 904 kg | 464 939 kg | +26,6 % |
+| **Total** | **6 054 704 kg** | **5 092 747 – 7 016 662 kg** | **4 910 822 kg** | **+23,3 %** |
 
 - Los tres modelos son significativos (p-valor del modelo < 0,05) y los tres tienen una **tendencia positiva** significativa: Estados Unidos gana 7 028 kg por mes, México 4 835 kg y Canadá 1 774 kg.
 - Con lo observado en 2023–2025, se esperaba que el semestre creciera un **23,3 %** frente a 2025, hasta 6 054 704 kg. **México** sería el país de mayor crecimiento (+46,7 %), lo que continúa el comportamiento del Objetivo 02.
-- El R² está entre 0,57 y 0,71: el modelo explica entre el 57 % y el 71 % de la variación mensual. El resto es variación irregular, por eso los intervalos son amplios (± 289 260 kg por mes en Estados Unidos).
+- El R² está entre 0,57 y 0,71: el modelo explica entre el 57 % y el 71 % de la variación mensual. El resto es variación irregular, por eso los intervalos son amplios (en Estados Unidos, ± 289 260 kg por mes y ± 883 703 kg en el semestre).
+- El intervalo del semestre no es la suma de los límites mensuales. Se calcula con la varianza de la suma de los 6 meses (margen = t · s · √14), y el del total suma las varianzas de los tres modelos.
 - El modelo repite el patrón de cada mes. Por ejemplo, estima un pico en **abril para México** (275 503 kg) porque abril de 2025 fue su mejor mes (239 458 kg).
 - **Limitaciones:** el modelo solo tiene 36 meses de historia, supone que la tendencia lineal continúa y no puede anticipar cambios externos de la demanda. Además, el margen del intervalo es igual en todos los meses estimados.
 
@@ -891,14 +892,15 @@ Total de América del Norte:
 - El estimado de SQL coincide con el de Python (Pregunta 02). Las diferencias son menores a 1 kg y se deben al redondeo a 3 decimales.
 - **Estados Unidos** fue el país mejor estimado: en el semestre exportó 233 089 kg más de lo previsto (+5,5 %). Mes a mes el error fue mayor (MAE de 197 305 kg): el modelo sobrestimó enero (−44,2 %) y subestimó febrero, marzo y junio (+28,8 %, +33,0 % y +47,4 %). Los errores se compensaron en el total.
 - En **México** (−50,9 %) y **Canadá** (−45,0 %) el modelo sobrestimó en los 6 meses: los 12 valores reales quedaron por debajo del estimado. El modelo esperaba que siguieran creciendo, como en 2023–2025, pero en 2026 ambos países cayeron (Pregunta 01).
-- Con el intervalo de predicción del 95 % de la Pregunta 02, **11 de los 18 meses** (61 %) quedaron dentro del rango esperado. Los meses que salieron del rango fueron enero y junio en Estados Unidos, febrero, marzo y abril en México, y marzo y junio en Canadá.
-- En total, se estimaron 6 054 704 kg y se exportaron 5 386 959 kg: el pronóstico para América del Norte fue un **11,0 % mayor** que lo real.
+- El **MAPE** divide el error de cada mes entre el peso real de ese mes. En México y Canadá supera el 100 % porque en varios meses lo real fue mucho menor que lo estimado. Por ejemplo, en marzo México exportó 59 430 kg frente a 190 756 kg estimados: el error de 131 326 kg equivale al 221 % de lo real. Por eso el MAPE (132,4 % y 121,8 %) es mayor que la diferencia del semestre (−50,9 % y −45,0 %), que se mide sobre el estimado.
+- Con el intervalo de predicción del 95 % de la Pregunta 02, **11 de los 18 meses** (61 %) quedaron dentro del rango esperado. Los meses que salieron del rango fueron enero y junio en Estados Unidos, febrero, marzo y abril en México, y marzo y junio en Canadá. En el total del semestre, Estados Unidos y América del Norte quedaron dentro del intervalo, mientras que México y Canadá quedaron por debajo del límite inferior.
+- En total, se estimaron 6 054 704 kg y se exportaron 5 386 959 kg: lo real quedó un **11,0 % por debajo** del estimado, es decir, el pronóstico para América del Norte fue un **12,4 % mayor** que lo real.
 
 #### Conclusión del Objetivo 05
 
 En el primer semestre de 2026 se exportaron 5 386 959 kg de barras y perfiles de cobre refinado hacia América del Norte, un 9,7 % más que en el mismo semestre de 2025. El crecimiento se explica solo por Estados Unidos, que aumentó 23,8 % y llegó al 82,6 % del peso exportado, mientras que México y Canadá cayeron 28,0 % y 30,3 %. Esto interrumpe la diversificación de mercados observada en 2023–2025.
 
-La regresión lineal múltiple con estacionalidad, entrenada con los 36 meses de 2023–2025, estimó 6 054 704 kg para el semestre, un 11,0 % más de lo que realmente se exportó. Para Estados Unidos, el principal mercado, la estimación fue cercana al valor real (+5,5 % de diferencia), aunque con errores mensuales importantes que se compensaron en el total. Para México y Canadá el modelo sobrestimó en todos los meses (−50,9 % y −45,0 %), porque proyectó la tendencia de crecimiento de 2023–2025 y no podía anticipar la caída de 2026.
+La regresión lineal múltiple con estacionalidad, entrenada con los 36 meses de 2023–2025, estimó 6 054 704 kg para el semestre, un 12,4 % más de lo que realmente se exportó. Para Estados Unidos, el principal mercado, la estimación fue cercana al valor real (+5,5 % de diferencia), aunque con errores mensuales importantes que se compensaron en el total. Para México y Canadá el modelo sobrestimó en todos los meses (−50,9 % y −45,0 %), porque proyectó la tendencia de crecimiento de 2023–2025 y no podía anticipar la caída de 2026.
 
 Estos resultados muestran que el modelo es útil para anticipar el volumen total y la carga del mercado principal, pero no para los mercados pequeños, que son más irregulares y sensibles a cambios de la demanda. Para la planificación logística conviene usar el estimado como referencia junto con su intervalo de predicción, y actualizar el modelo con los datos nuevos de cada semestre para corregir la tendencia cuando el comportamiento de un mercado cambia.
 
