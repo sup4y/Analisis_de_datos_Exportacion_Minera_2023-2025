@@ -2,7 +2,7 @@
 
 - **Autor:** Luis Angel Tufiño
 - **Fuente de datos:** ADEX Data Trade (fuente original: Aduanas – Perú)
-- **Período analizado:** 2023–2025
+- **Período analizado:** 2023–2025 (enero–junio de 2026 se usa solo para validar el pronóstico del Objetivo 05)
 
 
 ---
@@ -66,32 +66,34 @@ Estimar cuánto peso se exportaría hacia cada país de América del Norte duran
 ## 3. Datos y metodología
 ### 3.1 Fuente de datos
 
-La información fue obtenida de la plataforma ADEX Data Trade, que consolida los registros oficiales de Aduanas – Perú (SUNAT). El reporte se descargó con los siguientes filtros:
+La información fue obtenida de la plataforma ADEX Data Trade, de la Asociación de Exportadores del Perú, que consolida los registros oficiales de Aduanas – Perú (SUNAT). Se hicieron dos descargas con los siguientes filtros: la de 2023–2025 es la base de todo el análisis, y la de 2026 solo se usa para comparar el pronóstico del Objetivo 05 con lo realmente exportado.
 
-| Parámetro | Valor |
-|---|---|
-| Plataforma | ADEX Data Trade |
-| Fuente original | Aduanas – Perú |
-| Tipo de reporte | Exportaciones (Data Abril Definitivo) |
-| Fecha de descarga | 01/07/2026 17:45 |
-| Años | 2023, 2024, 2025 |
-| Meses | Enero a diciembre |
-| Continente de destino | América del Norte |
-| Partida arancelaria | 7407100000 – Barras y perfiles de cobre refinado |
+| Parámetro | 2023–2025 (análisis) | 2026 (validación del Objetivo 05) |
+|---|---|---|
+| Plataforma | ADEX Data Trade | ADEX Data Trade |
+| Fuente original | Aduanas – Perú | Aduanas – Perú |
+| Tipo de reporte | Exportaciones (Data Abril Definitivo) | Exportaciones (Data Agosto Definitivo) |
+| Fecha de descarga | 01/07/2026 17:45 | 23/10/2026 21:42 |
+| Años | 2023, 2024, 2025 | 2026 |
+| Meses | Enero a diciembre | Enero a junio |
+| Continente de destino | América del Norte | América del Norte |
+| Partida arancelaria | 7407100000 – Barras y perfiles de cobre refinado | 7407100000 – Barras y perfiles de cobre refinado |
 
 **Volumen de datos:**
 
-| Año | Registros | DUA únicas |
+| Año | Registros | DUA |
 |---|---:|---:|
 | 2023 | 821 | 582 |
 | 2024 | 1 099 | 765 |
 | 2025 | 1 109 | 806 |
-| **Total** | **3 029** | **2 139** |
+| **Total 2023–2025** | **3 029** | **2 153** |
+| 2026 (enero–junio) | 426 | 323 |
 
-- **Columnas:** 27
-- **Rango de fechas de embarque:** 01/01/2023 – 31/12/2025
-- **Valor FOB total:** US$ 246 194 098,87
-- **Peso neto total:** 23 313 715,56 kg (≈ 23 314 t)
+- La columna **DUA** cuenta las declaraciones distintas de cada año, y su total es la suma de los tres años (2 153). Si se cuentan los números de DUA sin distinguir el año, resultan 2 139, porque 14 números se repiten en años distintos. El número completo de una DUA incluye el año, así que un mismo número en dos años corresponde a declaraciones diferentes.
+- **Columnas:** 27 en ambas descargas
+- **Rango de fechas de embarque:** 01/01/2023 – 31/12/2025 (2026: 03/01/2026 – 29/06/2026)
+- **Valor FOB total 2023–2025:** US$ 246 194 098,87 (2026: US$ 78 338 419,42)
+- **Peso neto total 2023–2025:** 23 313 715,56 kg (≈ 23 314 t) (2026: 5 386 959 kg)
 
 **Archivos de trabajo** (carpeta `Excel/`):
 
@@ -101,6 +103,7 @@ La información fue obtenida de la plataforma ADEX Data Trade, que consolida los
 | `Reporte_-_Exportaciones_..._38235 - Limpio.xlsx` | Base depurada (solo encabezado y registros) |
 | `Reporte_-_Exportaciones_..._38235_Normalizado.xls` | Base estructurada en modelo de tabla de hechos y dimensiones |
 | `Reporte_-_Exportaciones_..._38235_Preguntas.xlsx` | Tablas y gráficos dinámicos por objetivo |
+| `Reporte_-_Exportaciones_20261023..._38235.xlsx` | Reporte original de enero–junio 2026 (validación del Objetivo 05) |
 
 ### 3.2 Variables utilizadas
 
@@ -175,12 +178,12 @@ Las variables se clasificaron según su tipo estadístico:
 
 | Observación | Registros | Tratamiento |
 |---|---:|---|
-| Campo **Puerto** vacío | 156 | _Pendiente_ |
-| Campo **Empresa de Transporte** vacío | 34 | _Pendiente_ |
-| Filas idénticas en todas sus columnas | 7 | _Pendiente_ |
-| Registros con **US$ FOB = 0** | 4 | _Pendiente_ |
-| **Unidad de Medida** mixta (toneladas, kilogramos, libras) | 34 no están en toneladas | _Pendiente_ |
-| Una DUA con varios registros (series o ítems) | 3 029 registros / 2 139 DUA | _Pendiente_ |
+| Campo **Puerto** vacío | 156 | Se conservaron. En el Objetivo 01 aparecen como "Sin puerto declarado": no entran en el ranking de puertos, pero sí en el total de cada año. En SQL se guardan como NULL y en el Objetivo 04 forman la categoría "No declarado". |
+| Campo **Empresa de Transporte** vacío | 34 | Se conservaron. En SQL se guardan como NULL y en el Objetivo 04 forman la categoría "No declarado". |
+| Filas idénticas en todas sus columnas | 24 (7 grupos; 17 repetidas) | Se conservaron. El reporte no incluye el número de serie de la DUA, y una misma DUA puede declarar varias series con el mismo producto, peso y valor. 20 de las 24 filas son de la DUA 61727 de 2024, con pesos de 458 a 461 kg cada una. Las 17 repetidas suman 8 767 kg (0,04 % del peso total). |
+| Registros con **US$ FOB = 0** | 4 | Se conservaron, porque tienen peso (23 939 kg en total). Cuentan en los análisis de peso (Objetivos 02, 03 y 05) y suman US$ 0 en los de valor (Objetivos 01 y 04). |
+| **Unidad de Medida** mixta (toneladas, kilogramos, libras) | 34 no están en toneladas | No requiere conversión. Los análisis usan el **Peso neto (kg)**, que siempre está en kilogramos. La columna Cantidad, que depende de la unidad, no se usa. |
+| Una DUA con varios registros (series o ítems) | 3 029 registros / 2 153 DUA | Depende de la pregunta. Los Objetivos 01, 02 y 05 suman todos los registros; el Objetivo 03 analiza el tamaño de cada registro; el Objetivo 04 agrupa los registros de una misma DUA y año en un **embarque** (2 153). En SQL, la tabla Embarque guarda la cabecera de la DUA y DetalleExportacion cada serie. |
 
 
 
@@ -200,12 +203,12 @@ Las variables se clasificaron según su tipo estadístico:
 |---|---|
 | **DUA** | Declaración Única de Aduanas. Es el documento con el que se formaliza una exportación ante SUNAT. |
 | **Registro** | Cada fila de la base. Una DUA puede tener varios registros, uno por cada serie o ítem declarado. |
-| **Operación** | _Pendiente: definir si se cuenta por registro o por DUA única._ |
+| **Embarque** | Conjunto de registros de una misma DUA en un mismo año. Se usa en el Objetivo 04 para medir el valor de cada envío. En 2023–2025 hay 2 153 embarques. |
 | **Valor FOB** | Valor de la mercancía puesta a bordo en el puerto de embarque, en US$. No incluye flete ni seguro internacional. |
 | **Peso neto** | Peso de la mercancía sin embalaje, en kg. Es la medida homogénea de volumen exportado en el análisis. |
 | **Peso bruto** | Peso de la mercancía con embalaje, en kg. |
 | **Aduana** | Aduana peruana por la que salió la mercancía. |
-| **Puerto** | Puerto registrado en la DUA. _Pendiente: confirmar si corresponde a destino o transbordo._ |
+| **Puerto** | Puerto extranjero registrado en la DUA. No siempre es el destino final: de los 19 puertos, solo Miami, Philadelphia y Toronto están en América del Norte, además de Manzanillo, que puede ser el de México o el de Panamá. Los demás (Balboa, Rodman, Guayaquil, Valparaíso, San Antonio, entre otros) están en Centroamérica y Sudamérica, por lo que se interpretan como puertos de escala o transbordo. El país de destino final se toma de la columna País. |
 | **Precio unitario (FOB/kg)** | US$ FOB dividido entre el peso neto en kg. |
 | **América del Norte** | Estados Unidos, México y Canadá, según la clasificación de ADEX Data Trade. |
 
