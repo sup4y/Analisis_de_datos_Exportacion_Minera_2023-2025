@@ -23,7 +23,10 @@
   - [Objetivo 03: Estacionalidad y variaciones mensuales](#objetivo-03-estacionalidad-y-variaciones-mensuales)
   - [Objetivo 04: Características logísticas de los embarques de mayor valor](#objetivo-04-características-logísticas-de-los-embarques-de-mayor-valor)
   - [Objetivo 05: Estimación y comparación del peso exportado en el primer semestre de 2026](#objetivo-05-estimación-y-comparación-del-peso-exportado-en-el-primer-semestre-de-2026)
-- [5. Anexos](#5-anexos)
+- [5. Conclusiones generales](#5-conclusiones-generales)
+- [6. Referencias](#6-referencias)
+- [7. Anexos](#7-anexos)
+  - [Anexo A: Diagrama entidad-relación de la base de datos](#anexo-a-diagrama-entidad-relación-de-la-base-de-datos)
 
 ---
 
@@ -971,16 +974,180 @@ Estos resultados muestran que el modelo es útil para anticipar el volumen total
 
 ---
 
-## 5. Anexos
+## 5. Conclusiones generales
 
-### Anexo A: Tablas completas
+Entre 2023 y 2025, las exportaciones peruanas de barras y perfiles de cobre refinado (partida 7407100000) hacia América del Norte crecieron de forma sostenida: el peso exportado pasó de 5 785 068 kg a 9 712 540 kg, un aumento de 67,9 %. Estados Unidos fue el principal mercado, con el 79,99 % del peso del período, pero México (+527,2 %) y Canadá (+226,9 %) crecieron mucho más rápido, por lo que los destinos se diversificaron.
 
-_Pendiente_
+La logística está concentrada en pocos puntos. Cinco puertos movilizaron el 88,46 % del valor FOB y Miami se consolidó como el principal, con el 48,83 % en 2025. Los embarques de mayor valor siguen además un mismo canal: la empresa de transporte Citikold del Perú, los almacenes DP World Callao y Maersk Logistics & Services, y el puerto de Miami. Esta concentración ordena la cadena de suministro, pero la expone a interrupciones en un solo puerto u operador.
 
-### Anexo B: Diccionario de datos
+La demanda tiene un patrón estacional moderado. Julio y el segundo trimestre concentran la mayor actividad, y octubre y noviembre la menor. Las variaciones de un mes a otro se explican por el número de registros y no por su tamaño, que se mantiene estable durante el año.
 
-_Pendiente_
+En el primer semestre de 2026 se exportaron 5 386 959 kg, un 9,7 % más que en el mismo semestre de 2025, pero todo el crecimiento vino de Estados Unidos: México y Canadá cayeron 28,0 % y 30,3 %. Por eso el pronóstico, que proyectaba la tendencia de 2023–2025, fue cercano en Estados Unidos (+5,5 % de diferencia) y sobrestimó México y Canadá (−50,9 % y −45,0 %). En total, el pronóstico fue un 12,4 % mayor que lo real.
 
-### Anexo C: Gráficos complementarios
+---
 
-_Pendiente_
+## 6. Referencias
+
+Referencias en formato APA (7.ª edición): las fuentes que sustentan la introducción y la fuente de los datos.
+
+### Introducción
+
+- Banco Central de Reserva del Perú. (2025). *Memoria 2024*. BCRP. [https://www.bcrp.gob.pe/docs/Publicaciones/Memoria/2024/memoria-bcrp-2024.pdf](https://www.bcrp.gob.pe/docs/Publicaciones/Memoria/2024/memoria-bcrp-2024.pdf)
+- International Copper Study Group. (2026). *The World Copper Factbook 2026*. ICSG. [https://icsg.org/copper-factbook/](https://icsg.org/copper-factbook/)
+- International Energy Agency. (2021). *The role of critical minerals in clean energy transitions*. IEA. [https://www.iea.org/reports/the-role-of-critical-minerals-in-clean-energy-transitions](https://www.iea.org/reports/the-role-of-critical-minerals-in-clean-energy-transitions)
+- Ministerio de Economía y Finanzas. (2021). *Arancel de Aduanas 2022* (Decreto Supremo N.° 404-2021-EF). SUNAT. [https://www.sunat.gob.pe/legislacion/procedim/normasadua/gja-04/ctrlCambios/anexos/Arancel_2022.pdf](https://www.sunat.gob.pe/legislacion/procedim/normasadua/gja-04/ctrlCambios/anexos/Arancel_2022.pdf)
+
+### Fuente de datos
+
+- Asociación de Exportadores del Perú. (2026). *ADEX Data Trade* [Base de datos]. [https://www.adexdatatrade.com/](https://www.adexdatatrade.com/)
+
+---
+
+## 7. Anexos
+
+### Anexo A: Diagrama entidad-relación de la base de datos
+
+Modelo en tercera forma normal (3FN) de la base de datos `ExportacionesCobre` en SQL Server, con 18 tablas: 2 de hechos y 16 catálogos.
+
+Script: [Sql/01_crear_base_datos.sql](Sql/01_crear_base_datos.sql)
+
+```mermaid
+erDiagram
+    Continente ||--o{ Pais : "agrupa"
+    Sector ||--o{ Subsector : "agrupa"
+    Subsector ||--o{ Partida : "clasifica"
+    Partida ||--o{ Producto : "clasifica"
+
+    Tiempo ||--o{ Embarque : "fecha"
+    Empresa ||--o{ Embarque : "exporta"
+    Region ||--o{ Embarque : "origen"
+    Pais ||--o{ Embarque : "destino"
+    Aduana ||--o{ Embarque : "salida"
+    AgenteAduana ||--o{ Embarque : "tramita"
+    EmpresaTransporte |o--o{ Embarque : "transporta"
+    Almacen ||--o{ Embarque : "almacena"
+    Puerto |o--o{ Embarque : "registra"
+    ViaTransporte ||--o{ Embarque : "vía"
+
+    Embarque ||--|{ DetalleExportacion : "contiene"
+    Producto ||--o{ DetalleExportacion : "describe"
+    UnidadMedida ||--o{ DetalleExportacion : "mide"
+
+    Embarque {
+        INT IdEmbarque PK
+        INT DUA UK "única junto con IdTiempo"
+        INT IdTiempo FK
+        BIGINT RUC FK
+        INT IdRegion FK
+        INT IdPais FK
+        INT IdAduana FK
+        INT IdAgenteAduana FK
+        INT IdEmpresaTransporte FK "NULL = no declarado"
+        INT IdAlmacen FK
+        INT IdPuerto FK "NULL = no declarado"
+        INT IdViaTransporte FK
+    }
+
+    DetalleExportacion {
+        INT IdDetalle PK
+        INT IdEmbarque FK
+        INT IdProducto FK
+        INT IdUnidadMedida FK
+        DECIMAL US_FOB "(14,2), mayor o igual a 0"
+        DECIMAL PesoBrutoKg "(14,3), mayor o igual a 0"
+        DECIMAL PesoNetoKg "(14,3), mayor o igual a 0"
+        DECIMAL Cantidad "(14,3), mayor o igual a 0"
+    }
+
+    Tiempo {
+        INT IdTiempo PK
+        DATE FechaEmbarque UK
+        SMALLINT Anio
+        TINYINT Mes "1 a 12"
+    }
+
+    Empresa {
+        BIGINT RUC PK
+        NVARCHAR(150) RazonSocial
+    }
+
+    Continente {
+        INT IdContinente PK
+        NVARCHAR(50) Continente UK
+    }
+
+    Pais {
+        INT IdPais PK
+        NVARCHAR(50) Pais UK
+        INT IdContinente FK
+    }
+
+    Region {
+        INT IdRegion PK
+        NVARCHAR(50) Region UK
+    }
+
+    Aduana {
+        INT IdAduana PK
+        NVARCHAR(100) Aduana UK
+    }
+
+    AgenteAduana {
+        INT IdAgenteAduana PK
+        NVARCHAR(150) AgenteAduana UK
+    }
+
+    EmpresaTransporte {
+        INT IdEmpresaTransporte PK
+        NVARCHAR(150) EmpresaTransporte UK
+    }
+
+    Almacen {
+        INT IdAlmacen PK
+        NVARCHAR(150) Almacen UK
+    }
+
+    Puerto {
+        INT IdPuerto PK
+        NVARCHAR(100) Puerto UK
+    }
+
+    ViaTransporte {
+        INT IdViaTransporte PK
+        NVARCHAR(50) ViaTransporte UK
+    }
+
+    Sector {
+        INT IdSector PK
+        NVARCHAR(100) Sector UK
+    }
+
+    Subsector {
+        INT IdSubsector PK
+        NVARCHAR(100) Subsector
+        INT IdSector FK
+    }
+
+    Partida {
+        BIGINT Partida PK
+        NVARCHAR(200) DescripcionArancelaria
+        INT IdSubsector FK
+    }
+
+    Producto {
+        INT IdProducto PK
+        NVARCHAR(300) DescripcionComercial UK "única junto con Partida"
+        BIGINT Partida FK
+    }
+
+    UnidadMedida {
+        INT IdUnidadMedida PK
+        NVARCHAR(50) UnidadMedida UK
+    }
+```
+
+- **Embarque** es la cabecera de los hechos: una fila por DUA y fecha de embarque, con el país de destino, la empresa exportadora y los operadores logísticos.
+- **DetalleExportacion** guarda una fila por serie de la DUA, con el valor FOB, los pesos y la cantidad. Es la tabla que se suma en las consultas.
+- Los otros 16 son catálogos. Producto se clasifica en una jerarquía: Producto → Partida → Subsector → Sector.
+- **EmpresaTransporte** y **Puerto** pueden quedar vacíos en un embarque (no declarados), por eso su relación es de cero o uno (`|o`).
+- Los precios unitarios (FOB/kg y FOB/unidad) no se guardan: se calculan en las consultas a partir del valor FOB y del peso o la cantidad.
