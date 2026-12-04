@@ -241,6 +241,10 @@ Durante el período 2023–2025, los cinco principales puertos por valor FOB fue
 - **Guayaquil** tuvo un comportamiento irregular. Bajó a US$ 1,45 millones en 2024 y se recuperó con fuerza en 2025, hasta US$ 23,87 millones, el segundo lugar.
 - El número de puertos utilizados varió entre años: 8 en 2023, 15 en 2024 y 12 en 2025.
 
+**Evidencia en Power BI:**
+
+![PowerBI](Imagenes/powerbi_objetivo01_pregunta1.png)
+
 #### Pregunta 02
 
 **¿Qué porcentaje del valor FOB exportado concentró cada puerto en cada año?**
@@ -265,6 +269,10 @@ Durante el período 2023–2025, los cinco principales puertos por valor FOB fue
 - **Guayaquil** y **Manzanillo** ganaron peso en 2025, con 21,92 % y 9,17 % respectivamente.
 - Los demás puertos (Valparaíso, San Antonio, Mejillones, entre otros) tuvieron participaciones individuales menores al 5 % en todos los años.
 - Los registros sin puerto declarado representaron el 10,72 % del valor FOB en 2024. Esto limita la precisión del análisis de ese año.
+
+**Evidencia en Power BI:**
+
+![PowerBI](Imagenes/powerbi_objetivo01_pregunta2.png)
 
 #### Pregunta 03
 
@@ -321,6 +329,10 @@ Resultado 2025:
 - Los puertos, el orden y los porcentajes obtenidos en SQL Server coinciden con las tablas dinámicas del Excel, lo que valida la carga de datos en la base normalizada.
 - En 2025, la suma de los porcentajes redondeados de SQL da 81,40 %; la diferencia de 0,01 puntos con el Excel (81,41 %) se debe solo al redondeo de cada puerto.
 
+**Evidencia en Power BI:**
+
+![PowerBI](Imagenes/powerbi_objetivo01_pregunta3.png)
+
 #### Conclusión del Objetivo 01
 
 Las exportaciones peruanas de barras y perfiles de cobre refinado (partida 7407100000) hacia América del Norte muestran una alta concentración logística en pocos puertos. Durante 2023–2025, cinco puertos movilizaron el 88,46 % del valor FOB y los tres principales concentraron entre el 72,70 % y el 87,69 % cada año.
@@ -366,6 +378,10 @@ Script: [Sql/04_objetivo02.sql](Sql/04_objetivo02.sql)
 
 - El peso de cada país y año y los totales anuales coinciden con la tabla dinámica del Excel. SQL muestra los decimales (por ejemplo, 7 319 765,319 kg para Estados Unidos en 2025), que en la tabla de arriba se redondearon a kilogramos enteros.
 
+**Evidencia en Power BI:**
+
+![PowerBI](Imagenes/powerbi_objetivo02_pregunta1.png)
+
 #### Pregunta 02
 
 **¿Qué porcentaje del peso total exportado concentró cada país en cada año?**
@@ -401,6 +417,10 @@ Resultados 2023, 2024 y 2025:
 
 - Las participaciones obtenidas en SQL Server (91,54 % / 77,18 % / 75,36 % para Estados Unidos; 4,57 % / 16,87 % / 17,06 % para México; 3,89 % / 5,95 % / 7,58 % para Canadá) coinciden exactamente con las del Excel.
 - El orden de los países es el mismo en los tres años: Estados Unidos, México y Canadá.
+
+**Evidencia en Power BI:**
+
+![PowerBI](Imagenes/powerbi_objetivo02_pregunta2.png)
 
 #### Pregunta 03
 
@@ -454,6 +474,10 @@ Resultados 2023–2024, 2024–2025 y 2023–2025:
 - El ranking muestra un dato que la tabla general no deja ver a simple vista: entre 2024 y 2025 el país que más creció fue **Canadá**, no México.
 - En kilogramos, Estados Unidos sumó la mayor cantidad entre 2023 y 2025 (2 024 027,319 kg), aunque fue el de menor crecimiento porcentual. Solo entre 2023 y 2024 México lo superó en kilogramos (1 054 211,240 kg frente a 736 868 kg).
 
+**Evidencia en Power BI:**
+
+![PowerBI](Imagenes/powerbi_objetivo02_pregunta3.png)
+
 #### Conclusión del Objetivo 02
 
 El peso exportado de barras y perfiles de cobre refinado hacia América del Norte mostró una tendencia de crecimiento sostenido durante 2023–2025. Pasó de 5 785 068 kg a 9 712 540 kg, un aumento de 67,9 %, lo que refleja una demanda en expansión en la región.
@@ -498,6 +522,10 @@ Resultados 2023, 2024 y 2025:
 ![ResultadoSQL](Imagenes/sql_objetivo03_pregunta1_resultado.png)
 
 - El promedio mensual, los meses más alto y más bajo y la relación máximo ÷ mínimo (2,33, 1,97 y 1,69 veces) coinciden con la tabla dinámica del Excel en los tres años.
+
+**Evidencia en Power BI:**
+
+![PowerBI](Imagenes/powerbi_objetivo03_pregunta1.png)
 
 #### Pregunta 02
 
@@ -558,6 +586,10 @@ Script: [Sql/05_objetivo03.sql](Sql/05_objetivo03.sql)
 - El índice estacional y la clasificación de los 12 meses coinciden con el Excel: julio, mayo, enero y abril son picos; octubre y noviembre, valles.
 - Por trimestre, SQL confirma que el T2 es el de mayor actividad y el T4 el de menor. Los trimestres T1 y T3 quedan cerca del promedio.
 
+**Evidencia en Power BI:**
+
+![PowerBI](Imagenes/powerbi_objetivo03_pregunta2.png)
+
 #### Pregunta 03
 
 **¿Qué meses o trimestres muestran mayor regularidad comercial?**
@@ -598,6 +630,10 @@ La regularidad se evaluó con dos medidas:
 - **Por trimestre**, las cajas son muy parecidas (RIC entre 8 411 kg y 9 545 kg). El **T1** (enero–marzo) es el más homogéneo y el **T2** (abril–junio) el más disperso. El **T4** concentra la mayor cantidad de atípicos (22).
 - En todos los meses, la mediana del peso por registro se mantiene entre 4 301 kg y 6 680 kg. El tamaño típico de un registro no cambia mucho a lo largo del año: lo que varía es la cantidad de registros y, con ella, el volumen total.
 
+**Evidencia en Power BI:**
+
+![PowerBI](Imagenes/powerbi_objetivo03_pregunta3.png)
+
 
 #### Conclusión del Objetivo 03
 
@@ -625,6 +661,10 @@ Para comparar los embarques se definieron dos grupos:
 | **Total** | **2 153** | **100,0 %** |
 
 En las tablas, cada columna (Mayor valor y Resto) suma 100 %. Una característica está **asociada a los envíos de mayor valor** cuando su porcentaje en ese grupo es claramente mayor que en el resto.
+
+**Evidencia en Power BI:**
+
+![PowerBI](Imagenes/powerbi_objetivo04_criterio.png)
 
 #### Pregunta 01
 
@@ -657,6 +697,10 @@ En las tablas, cada columna (Mayor valor y Resto) suma 100 %. Una característic
 - **APM Terminals Callao** y el almacén propio de **Tecnofil** se asocian más a los embarques del resto.
 - Las empresas de **transporte aéreo** (Northern Air Cargo, Atlas Air, DHL, Air Canada) no participan en ningún embarque de mayor valor: los envíos aéreos son pequeños.
 
+**Evidencia en Power BI:**
+
+![PowerBI](Imagenes/powerbi_objetivo04_pregunta1.png)
+
 #### Pregunta 02
 
 **¿Hacia qué puertos de destino y por qué aduanas se despachan los embarques de mayor valor, y en qué se diferencian del resto?**
@@ -685,6 +729,10 @@ En las tablas, cada columna (Mayor valor y Resto) suma 100 %. Una característic
 - **Balboa** y **Manzanillo** se asocian más a los embarques de menor valor.
 - **Guayaquil** tiene una participación casi igual en ambos grupos, por lo que no diferencia el valor del embarque.
 - **Aduana:** todos los embarques de mayor valor salen por la **Marítima del Callao**. La aduana no diferencia a los grupos, porque casi todas las exportaciones (98,7 %) salen por ella. Los pocos envíos por la **Aérea del Callao** son siempre de menor valor.
+
+**Evidencia en Power BI:**
+
+![PowerBI](Imagenes/powerbi_objetivo04_pregunta2.png)
 
 #### Pregunta 03
 
@@ -739,6 +787,10 @@ Medidas utilizadas:
 - La regla con mayor lift (Cosmos + DP World Callao + Guayaquil, lift 2,00) tiene una probabilidad alta, pero abarca solo 20 embarques. Es un patrón fuerte pero poco frecuente.
 - El poder de predicción moderado del árbol indica que las características logísticas **se asocian** al valor del embarque, pero **no lo determinan**: el valor depende principalmente del peso exportado.
 
+**Evidencia en Power BI:**
+
+![PowerBI](Imagenes/powerbi_objetivo04_pregunta3.png)
+
 #### Conclusión del Objetivo 04
 
 Los embarques de mayor valor (el 25 % superior, con FOB mayor a US$ 177 295,91) presentan un perfil logístico diferenciado. Se concentran en la empresa de transporte Citikold del Perú, que participa en el 55,8 % de ellos frente al 33,7 % del resto, en los almacenes DP World Callao y Maersk Logistics & Services, y en el puerto de destino de Miami, que recibe el 55,4 % de los envíos de mayor valor frente al 34,9 % del resto. En cambio, Maersk Line, APM Terminals, Balboa y Manzanillo se asocian más a los embarques de menor valor. La aduana de salida no diferencia a los grupos, porque casi todas las exportaciones salen por la Marítima del Callao.
@@ -780,7 +832,9 @@ Para este objetivo se usaron también los datos de **enero a junio de 2026** (42
 - **México** (−28,0 %) y **Canadá** (−30,3 %) cayeron. Esto rompe la tendencia de 2023–2025, cuando ambos países eran los mercados de mayor crecimiento (Objetivo 02).
 - Por mes, **junio de 2026** fue el mes con mayor peso (1 124 030 kg) y **enero** el de menor peso (572 976 kg). Estados Unidos tuvo un enero bajo (418 581 kg), pero de febrero a junio se mantuvo entre 621 060 kg y 915 728 kg.
 
-**Power BI:** la página *P01 Real 2026 vs. 2025* de [PowerBI/Objetivo05.pbip](PowerBI/Objetivo05.pbip) presenta los mismos resultados, conectada a la base de datos de SQL Server.
+**Evidencia en Power BI:**
+
+![PowerBI](Imagenes/powerbi_objetivo05_pregunta1.png)
 
 #### Pregunta 02
 
@@ -846,7 +900,9 @@ Se ajustó un modelo por país:
 
 **Validación con Excel:** el peso real de enero a junio de 2025 calculado en Python (Estados Unidos 3 594 510 kg, México 851 374 kg y Canadá 464 939 kg) coincide con la Tabla 2 de la hoja *Objetivo-05*.
 
-**Power BI:** la página *P02 Estimación 2026* de [PowerBI/Objetivo05.pbip](PowerBI/Objetivo05.pbip) reproduce el mismo modelo con medidas DAX. Con tendencia y variables ficticias de mes, la regresión se reduce a una fórmula exacta: **estimado del mes = promedio de ese mes en 2023–2025 + 24 × tendencia**, con tendencia = (peso 2025 − peso 2023) ÷ 288.
+**Evidencia en Power BI:** el mismo modelo se reprodujo con medidas DAX. Con tendencia y variables ficticias de mes, la regresión se reduce a una fórmula exacta: **estimado del mes = promedio de ese mes en 2023–2025 + 24 × tendencia**, con tendencia = (peso 2025 − peso 2023) ÷ 288.
+
+![PowerBI](Imagenes/powerbi_objetivo05_pregunta2.png)
 
 #### Pregunta 03
 
@@ -898,6 +954,10 @@ Total de América del Norte:
 - El **MAPE** divide el error de cada mes entre el peso real de ese mes. En México y Canadá supera el 100 % porque en varios meses lo real fue mucho menor que lo estimado. Por ejemplo, en marzo México exportó 59 430 kg frente a 190 756 kg estimados: el error de 131 326 kg equivale al 221 % de lo real. Por eso el MAPE (132,4 % y 121,8 %) es mayor que la diferencia del semestre (−50,9 % y −45,0 %), que se mide sobre el estimado.
 - Con el intervalo de predicción del 95 % de la Pregunta 02, **11 de los 18 meses** (61 %) quedaron dentro del rango esperado. Los meses que salieron del rango fueron enero y junio en Estados Unidos, febrero, marzo y abril en México, y marzo y junio en Canadá. En el total del semestre, Estados Unidos y América del Norte quedaron dentro del intervalo, mientras que México y Canadá quedaron por debajo del límite inferior.
 - En total, se estimaron 6 054 704 kg y se exportaron 5 386 959 kg: lo real quedó un **11,0 % por debajo** del estimado, es decir, el pronóstico para América del Norte fue un **12,4 % mayor** que lo real.
+
+**Evidencia en Power BI:**
+
+![PowerBI](Imagenes/powerbi_objetivo05_pregunta3.png)
 
 #### Conclusión del Objetivo 05
 
